@@ -114,6 +114,13 @@ node tests/sprachen.js                    # every language has all the texts
 
 `node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev).
 
+Playwright is also used to create the screenshots and both game guides:
+
+```sh
+node tools/screenshots.js en   # images in docs/images/en, same for de
+sh tools/anleitung.sh          # both PDFs in docs/
+```
+
 ## License
 
 Funkenfuchs is released under the [MIT License](LICENSE). You can copy, change, share and sell it, as long as you keep the copyright and license notice. The Lilita One and Nunito fonts have their own license, the [SIL Open Font License](src/fonts). The web version loads them from Google Fonts, while the offline version includes them.
