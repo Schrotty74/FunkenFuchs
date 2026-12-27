@@ -24,8 +24,8 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 4. Fireballs that work on regular enemies and bosses
 5. Two boss fights: Magmor in level 5 and Nox in level 10
 6. Swimming in the coral reef, slippery ice on the peaks and low gravity in space
-7. Graphics settings from Low to Ultra, plus an automatic mode that steps down when the game stutters
-8. Glow and color effects on the graphics chip through WebGL 2
+7. Playable in English and German, in the browser or offline
+8. Graphics settings from Low to Ultra with an automatic mode, and glow and color effects on the graphics chip
 9. Touch, keyboard and gamepad controls
 10. Characters, scenery, music and sound effects all generated in code
 
@@ -39,28 +39,28 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 | Jump, swim up | Space, W or Up | Up arrow button | A or B |
 | Throw a fireball | F, X or Shift | Flame button | X, Y or RT |
 | Drop through a ledge | Down or S | | D-pad down |
-| Pause | P | Pause button | Menu |
+| Pause | P or Esc | Pause button | Menu |
 | Sound on or off | M | Speaker button | |
 
 ## Verify the download
 
-Each release includes a `SHA256SUMS.txt` file with the checksum of the offline version. Use it to check that your download is complete and unchanged.
+Each release includes a `SHA256SUMS.txt` file with the checksums of the offline version and both game guides. Use it to check that your downloads are complete and unchanged.
 
 Save the ZIP file and `SHA256SUMS.txt` from the [latest release](https://github.com/Schrotty74/FunkenFuchs/releases/latest) in the same folder and open a terminal there.
 
 **macOS**
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
+shasum -a 256 --ignore-missing -c SHA256SUMS.txt
 ```
 
 **Linux**
 
 ```sh
-sha256sum -c SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
-If the file is intact, you'll see `OK` after its name.
+If a file is intact, you'll see `OK` after its name. `--ignore-missing` skips the files you didn't download.
 
 **Windows (PowerShell)**
 
@@ -69,7 +69,7 @@ Get-FileHash Funkenfuchs-offline-*.zip -Algorithm SHA256
 Get-Content SHA256SUMS.txt
 ```
 
-The two long values must match. Upper and lower case don't matter.
+The long value for the ZIP file must match the one next to its name in the list. Upper and lower case don't matter.
 
 ### Create a checksum
 

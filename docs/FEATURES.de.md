@@ -37,8 +37,9 @@ Alle Level sind von Anfang an offen.
 ## Gegenstände und Geheimnisse
 
 - In jedem Level sind drei Edelsteine versteckt.
-- Herzen heilen dich.
-- Mit Flügeln springst du doppelt, bis dich ein Gegner trifft.
+- In goldenen Blöcken stecken Funken, Herzen, Flügel oder Sterne. Stoß sie von unten an.
+- Herzen heilen dich. Bist du gesund, bekommst du ein zusätzliches Herz.
+- Mit Flügeln springst du doppelt. Wirst du getroffen, verlierst du die Flügel statt eines Herzens.
 - Ein Stern macht dich neun Sekunden unverwundbar.
 - 100 Funken oder Diamanten bringen ein zusätzliches Leben.
 - Besiegst du mehrere Gegner, ohne den Boden zu berühren, gibt jeder weitere mehr Punkte.
@@ -48,6 +49,7 @@ Alle Level sind von Anfang an offen.
 - Laternen sichern deinen Zwischenstand.
 - Manche Plattformen bewegen sich, andere zerbröckeln unter deinen Füßen.
 - Federn schleudern dich höher, als du springen kannst.
+- Die Rohre zu den Schatzkammern funktionieren einmal pro Versuch.
 - Auf Stachelpanzer kannst du nicht springen. Gegen sie helfen Feuer oder ein Stern.
 
 ## Grafikstufen
@@ -59,12 +61,20 @@ Alle Level sind von Anfang an offen.
 | Hoch | volle Schärfe, dazu Leuchten und Farbstimmung vom Grafikchip |
 | Ultra | Nur für Desktop-Computer, auf Handys und Tablets kann es ruckeln. Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere, Sternschnuppen, Vordergrund und doppelt so viele Teilchen |
 
-Hoch und Ultra brauchen WebGL 2. Fehlt es, zeichnet das Spiel ohne diese Effekte weiter. Die Bildrate kannst du im Grafikmenü einblenden.
+Hoch und Ultra brauchen WebGL 2. Fehlt es, zeichnet das Spiel ohne diese Effekte weiter.
+
+Voreingestellt ist Automatisch. Handys und Tablets starten mit Hoch, Computer mit Ultra. Bleibt die Bildrate unter 50, schaltet das Spiel eine Stufe herunter. Die Bildrate kannst du im Grafikmenü einblenden.
+
+## Sprachen, Offline-Version und Anleitung
+
+- Im Menü und in der Pause wechselst du zwischen Englisch und Deutsch. Das Spiel merkt sich deine Wahl.
+- Die [Offline-Version](https://github.com/Schrotty74/FunkenFuchs/releases/latest) läuft ohne Internet. Entpacke die ZIP-Datei und öffne `Funkenfuchs.html`.
+- Die [Spielanleitung (PDF)](Funkenfuchs-Anleitung.pdf) erklärt auf sieben Seiten jede Einstellung, jeden Gegenstand und jeden Gegner. Sie liegt auch der Offline-Version bei.
 
 ## Bedienung
 
 - Fortschritt und Einstellungen speichert dein Browser. Ein Konto gibt es nicht.
 - Wechselst du den Tab oder die App, pausiert das Spiel.
-- Im Menü und in der Pause wechselst du zwischen Englisch und Deutsch. Das Spiel merkt sich deine Wahl.
+- Musik und Geräusche schaltest du mit einem Knopf aus.
 - Das Spiel passt sich an Hoch- und Querformat an.
 - Hast du im System „Bewegung reduzieren“ eingeschaltet, wackelt das Bild nicht mehr und die Hintergründe werden ruhiger.

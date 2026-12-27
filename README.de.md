@@ -24,8 +24,8 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 4. Feuerbälle gegen normale Gegner und Endgegner
 5. Zwei Endgegner: Magmor in Level 5 und Nox in Level 10
 6. Schwimmen im Korallenriff, rutschiges Eis auf den Gipfeln und geringe Schwerkraft im All
-7. Grafikstufen von Niedrig bis Ultra und eine Automatik, die bei Rucklern herunterschaltet
-8. Leucht- und Farbeffekte auf dem Grafikchip über WebGL 2
+7. Spielbar auf Englisch und Deutsch, im Browser oder ohne Internet
+8. Grafikstufen von Niedrig bis Ultra mit Automatik, dazu Leucht- und Farbeffekte auf dem Grafikchip
 9. Steuerung per Touch, Tastatur oder Gamepad
 10. Figuren, Landschaften, Musik und Geräusche entstehen vollständig im Code
 
@@ -39,28 +39,28 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 | Springen, nach oben schwimmen | Leertaste, W oder Pfeil hoch | Knopf mit Pfeil nach oben | A oder B |
 | Feuerball werfen | F, X oder Umschalttaste | Knopf mit Flamme | X, Y oder RT |
 | Durch einen Steg fallen | Pfeil runter oder S | | Steuerkreuz runter |
-| Pause | P | Pause-Knopf | Menü |
+| Pause | P oder Esc | Pause-Knopf | Menü |
 | Ton an oder aus | M | Lautsprecher-Knopf | |
 
 ## Download prüfen
 
-Zu jedem Release gehört die Datei `SHA256SUMS.txt` mit der Prüfsumme der Offline-Version. Damit kannst du feststellen, ob dein Download vollständig und unverändert ist.
+Zu jedem Release gehört die Datei `SHA256SUMS.txt` mit den Prüfsummen der Offline-Version und der beiden Anleitungen. Damit kannst du feststellen, ob deine Downloads vollständig und unverändert sind.
 
 Speichere die ZIP-Datei und `SHA256SUMS.txt` aus dem [neuesten Release](https://github.com/Schrotty74/FunkenFuchs/releases/latest) im selben Ordner und öffne dort ein Terminal.
 
 **macOS**
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
+shasum -a 256 --ignore-missing -c SHA256SUMS.txt
 ```
 
 **Linux**
 
 ```sh
-sha256sum -c SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
-Ist die Datei in Ordnung, steht hinter ihrem Namen `OK`.
+Ist eine Datei in Ordnung, steht hinter ihrem Namen `OK`. Dateien, die du nicht heruntergeladen hast, überspringt `--ignore-missing`.
 
 **Windows (PowerShell)**
 
@@ -69,7 +69,7 @@ Get-FileHash Funkenfuchs-offline-*.zip -Algorithm SHA256
 Get-Content SHA256SUMS.txt
 ```
 
-Die beiden langen Werte müssen übereinstimmen. Groß- und Kleinschreibung spielt dabei keine Rolle.
+Der lange Wert der ZIP-Datei muss mit dem übereinstimmen, der in der Liste vor ihrem Namen steht. Groß- und Kleinschreibung spielt dabei keine Rolle.
 
 ### Prüfsumme erstellen
 
