@@ -26,7 +26,7 @@ const Lang = {
     gniedrig: 'Low', gniedrigInfo: 'For older devices and longer battery life. Lower resolution, few particles.',
     gmittel: 'Medium', gmittelInfo: 'Sharp image with the standard effects.',
     ghoch: 'High', ghochInfo: 'Full sharpness, plus glow and color grading from the graphics chip.',
-    gultra: 'Ultra', gultraInfo: 'Everything on: light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles.',
+    gultra: 'Ultra', gultraInfo: 'For desktop computers only, phones and tablets may stutter. Everything on: light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles.',
     done: 'Done', fpsShow: 'Show frame rate', fpsHide: 'Hide frame rate', fps: '{n} fps, {name}',
     chip: 'Graphics chip reported by the browser: {name}', noChip: 'WebGL 2 is not available here. High and Ultra run without the graphics chip effects.',
     hRun: 'Move', hRunInfo: 'Arrow keys or A and D',
@@ -69,7 +69,7 @@ const Lang = {
     gniedrig: 'Niedrig', gniedrigInfo: 'Für ältere Geräte und lange Akkulaufzeit. Geringe Auflösung, wenige Teilchen.',
     gmittel: 'Mittel', gmittelInfo: 'Scharfes Bild mit den normalen Effekten.',
     ghoch: 'Hoch', ghochInfo: 'Volle Schärfe, dazu Leuchten und Farbstimmung vom Grafikchip.',
-    gultra: 'Ultra', gultraInfo: 'Alles an: Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere und Sternschnuppen, Vordergrund, doppelt so viele Teilchen.',
+    gultra: 'Ultra', gultraInfo: 'Nur für Desktop-Computer, auf Handys und Tablets kann es ruckeln. Alles an: Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere und Sternschnuppen, Vordergrund, doppelt so viele Teilchen.',
     done: 'Fertig', fpsShow: 'Bildrate anzeigen', fpsHide: 'Bildrate ausblenden', fps: '{n} Bilder/s, {name}',
     chip: 'Grafikchip laut Browser: {name}', noChip: 'WebGL 2 ist hier nicht verfügbar. Hoch und Ultra laufen ohne die Effekte vom Grafikchip.',
     /* So geht’s */

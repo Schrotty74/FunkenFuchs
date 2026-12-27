@@ -57,7 +57,7 @@ All levels are open from the start.
 | Low | Lower resolution and few particles, for older devices and longer battery life |
 | Medium | Sharp image with the standard effects |
 | High | Full sharpness, plus glow and color grading on the graphics chip |
-| Ultra | Light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles |
+| Ultra | For desktop computers only, phones and tablets may stutter. Light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles |
 
 High and Ultra need WebGL 2. Without it, the game falls back to its standard rendering. You can show the frame rate in the graphics menu.
 

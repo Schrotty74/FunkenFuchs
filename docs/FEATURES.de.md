@@ -57,7 +57,7 @@ Alle Level sind von Anfang an offen.
 | Niedrig | geringere Auflösung und wenige Teilchen, für ältere Geräte und längere Akkulaufzeit |
 | Mittel | scharfes Bild mit den normalen Effekten |
 | Hoch | volle Schärfe, dazu Leuchten und Farbstimmung vom Grafikchip |
-| Ultra | Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere, Sternschnuppen, Vordergrund und doppelt so viele Teilchen |
+| Ultra | Nur für Desktop-Computer, auf Handys und Tablets kann es ruckeln. Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere, Sternschnuppen, Vordergrund und doppelt so viele Teilchen |
 
 Hoch und Ultra brauchen WebGL 2. Fehlt es, zeichnet das Spiel ohne diese Effekte weiter. Die Bildrate kannst du im Grafikmenü einblenden.
 
