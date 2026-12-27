@@ -2,7 +2,7 @@
 
 <h1 align="center">Funkenfuchs</h1>
 
-<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Play in your browser: schrotty74.github.io/FunkenFuchs</a></b><br><a href="https://github.com/Schrotty74/FunkenFuchs/releases/latest">Download the offline version</a></p>
+<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Play in your browser: schrotty74.github.io/FunkenFuchs</a></b><br><a href="https://github.com/Schrotty74/FunkenFuchs/releases/latest">Download the offline version</a> · <a href="docs/Funkenfuchs-Guide.pdf">Game guide (PDF)</a></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
@@ -29,7 +29,7 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 9. Touch, keyboard and gamepad controls
 10. Characters, scenery, music and sound effects all generated in code
 
-[See the other features](docs/FEATURES.md)
+[See the other features](docs/FEATURES.md) or read the [game guide (PDF, 7 pages)](docs/Funkenfuchs-Guide.pdf), which explains every setting, item and enemy.
 
 ## Controls
 

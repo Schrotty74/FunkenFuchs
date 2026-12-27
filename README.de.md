@@ -2,7 +2,7 @@
 
 <h1 align="center">Funkenfuchs</h1>
 
-<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Direkt im Browser spielen: schrotty74.github.io/FunkenFuchs</a></b><br><a href="https://github.com/Schrotty74/FunkenFuchs/releases/latest">Offline-Version herunterladen</a></p>
+<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Direkt im Browser spielen: schrotty74.github.io/FunkenFuchs</a></b><br><a href="https://github.com/Schrotty74/FunkenFuchs/releases/latest">Offline-Version herunterladen</a> · <a href="docs/Funkenfuchs-Anleitung.pdf">Spielanleitung (PDF)</a></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
@@ -29,7 +29,7 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 9. Steuerung per Touch, Tastatur oder Gamepad
 10. Figuren, Landschaften, Musik und Geräusche entstehen vollständig im Code
 
-[Alle weiteren Funktionen](docs/FEATURES.de.md)
+[Alle weiteren Funktionen](docs/FEATURES.de.md) findest du auf einer eigenen Seite. Die [Spielanleitung (PDF, 7 Seiten)](docs/Funkenfuchs-Anleitung.pdf) erklärt jede Einstellung, jeden Gegenstand und jeden Gegner.
 
 ## Steuerung
 

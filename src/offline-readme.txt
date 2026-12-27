@@ -13,6 +13,7 @@ sonst findet er ihn möglicherweise nicht wieder.
 Steuerung: Laufen mit Pfeiltasten oder A/D, springen mit Leertaste,
 Feuerball mit F, Pause mit P. Das Spiel startet auf Englisch. Mit EN und DE
 im Menü wechselst du die Sprache.
+Alles Weitere erklärt "Funkenfuchs-Anleitung.pdf".
 
 ENGLISH
 1. Extract the ZIP file.
@@ -26,5 +27,6 @@ browser may not find your progress again.
 
 Controls: arrow keys or A/D to move, Space to jump, F to throw a fireball,
 P to pause. Use EN and DE in the menu to change the language.
+"Funkenfuchs-Guide.pdf" explains everything else.
 
 https://github.com/Schrotty74/FunkenFuchs

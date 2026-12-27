@@ -18,7 +18,7 @@ if (process.argv[2] === 'offline') {
   const dir = 'dist/Funkenfuchs-offline';
   fs.mkdirSync(at(dir), { recursive: true });
   fs.writeFileSync(at(dir + '/Funkenfuchs.html'), page);
-  for (const [from, to] of [['src/offline-readme.txt', 'README.txt'], ['LICENSE', 'LICENSE.txt'], ['src/fonts/LilitaOne-OFL.txt', 'LilitaOne-OFL.txt'], ['src/fonts/Nunito-OFL.txt', 'Nunito-OFL.txt']]) fs.copyFileSync(at(from), at(dir + '/' + to));
+  for (const [from, to] of [['src/offline-readme.txt', 'README.txt'], ['LICENSE', 'LICENSE.txt'], ['src/fonts/LilitaOne-OFL.txt', 'LilitaOne-OFL.txt'], ['src/fonts/Nunito-OFL.txt', 'Nunito-OFL.txt'], ['docs/Funkenfuchs-Guide.pdf', 'Funkenfuchs-Guide.pdf'], ['docs/Funkenfuchs-Anleitung.pdf', 'Funkenfuchs-Anleitung.pdf']]) fs.copyFileSync(at(from), at(dir + '/' + to));
   console.log(dir + ' gebaut / built');
 } else {
   fs.writeFileSync(at('index.html'), html);
