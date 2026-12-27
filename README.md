@@ -42,6 +42,45 @@ It works on phones, tablets and computers, with nothing to install. The in-game 
 | Pause | P | Pause button | Menu |
 | Sound on or off | M | Speaker button | |
 
+## Verify the download
+
+Each release includes a `SHA256SUMS.txt` file with the checksum of the offline version. Use it to check that your download is complete and unchanged.
+
+Save the ZIP file and `SHA256SUMS.txt` from the [latest release](https://github.com/Schrotty74/FunkenFuchs/releases/latest) in the same folder and open a terminal there.
+
+**macOS**
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+**Linux**
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+If the file is intact, you'll see `OK` after its name.
+
+**Windows (PowerShell)**
+
+```powershell
+Get-FileHash Funkenfuchs-offline-*.zip -Algorithm SHA256
+Get-Content SHA256SUMS.txt
+```
+
+The two long values must match. Upper and lower case don't matter.
+
+### Create a checksum
+
+If you share your own version, run this in the folder with your ZIP file:
+
+```sh
+shasum -a 256 Funkenfuchs-offline-*.zip > SHA256SUMS.txt
+```
+
+On Linux, use `sha256sum` instead of `shasum -a 256`. Create the file again whenever the ZIP file changes.
+
 ## Source code
 
 The full source is in [`src/`](src):

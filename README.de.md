@@ -42,6 +42,45 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts.
 | Pause | P | Pause-Knopf | Menü |
 | Ton an oder aus | M | Lautsprecher-Knopf | |
 
+## Download prüfen
+
+Zu jedem Release gehört die Datei `SHA256SUMS.txt` mit der Prüfsumme der Offline-Version. Damit kannst du feststellen, ob dein Download vollständig und unverändert ist.
+
+Speichere die ZIP-Datei und `SHA256SUMS.txt` aus dem [neuesten Release](https://github.com/Schrotty74/FunkenFuchs/releases/latest) im selben Ordner und öffne dort ein Terminal.
+
+**macOS**
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+**Linux**
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+Ist die Datei in Ordnung, steht hinter ihrem Namen `OK`.
+
+**Windows (PowerShell)**
+
+```powershell
+Get-FileHash Funkenfuchs-offline-*.zip -Algorithm SHA256
+Get-Content SHA256SUMS.txt
+```
+
+Die beiden langen Werte müssen übereinstimmen. Groß- und Kleinschreibung spielt dabei keine Rolle.
+
+### Prüfsumme erstellen
+
+Gibst du eine eigene Version weiter, führe diesen Befehl im Ordner mit deiner ZIP-Datei aus:
+
+```sh
+shasum -a 256 Funkenfuchs-offline-*.zip > SHA256SUMS.txt
+```
+
+Unter Linux nimmst du `sha256sum` statt `shasum -a 256`. Sobald sich die ZIP-Datei ändert, musst du die Prüfsumme neu erstellen.
+
 ## Quellcode
 
 Der komplette Quellcode liegt in [`src/`](src):
