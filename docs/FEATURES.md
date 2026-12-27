@@ -12,24 +12,25 @@ The ten most important features are on the [main page](../README.md#top-10-featu
 | Lives | 9 | 5 | 3 |
 | Enemies | Fewer, slower | More | Most, fastest |
 | Falling into a pit | Costs a heart | Costs a life | Costs a life |
+| Checkpoints | 1, or 2 in boss levels | 1, or 2 in boss levels | 1 |
 | Time limit | None | None | 3 minutes per level |
 
 On Easy, a fall costs a life only when you are down to your last heart.
 
 ## The ten worlds
 
-| Level | Name in the game | Theme |
+| Level | Name | Theme |
 |---|---|---|
-| 1 | Smaragddschungel | Emerald jungle |
-| 2 | Kristallhöhle | Crystal cave |
-| 3 | Sonnenruinen | Desert ruins |
-| 4 | Polarlichtgipfel | Snowy peaks under the northern lights |
-| 5 | Glutkrater | Volcano, with the boss Magmor |
-| 6 | Korallenriff | Coral reef |
-| 7 | Wolkenschloss | Castle in the clouds |
-| 8 | Bonbontal | Candy valley |
-| 9 | Spukwald | Haunted forest |
-| 10 | Sternenstation | Space station, with the boss Nox |
+| 1 | Emerald Jungle | Dense jungle |
+| 2 | Crystal Cave | Cave with glowing crystals |
+| 3 | Sun Ruins | Desert ruins |
+| 4 | Aurora Peaks | Snowy peaks under the northern lights |
+| 5 | Ember Crater | Volcano, with the boss Magmor |
+| 6 | Coral Reef | Underwater world |
+| 7 | Cloud Castle | Castle in the clouds |
+| 8 | Candy Valley | Landscape made of sweets |
+| 9 | Haunted Woods | Forest with ghosts and pumpkins |
+| 10 | Star Station | Space station, with the boss Nox |
 
 All levels are open from the start.
 
@@ -53,9 +54,9 @@ All levels are open from the start.
 
 | Setting | What you get |
 |---|---|
-| Niedrig (Low) | Lower resolution and few particles, for older devices and longer battery life |
-| Mittel (Medium) | Sharp image with the standard effects |
-| Hoch (High) | Full sharpness, plus glow and color grading on the graphics chip |
+| Low | Lower resolution and few particles, for older devices and longer battery life |
+| Medium | Sharp image with the standard effects |
+| High | Full sharpness, plus glow and color grading on the graphics chip |
 | Ultra | Light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles |
 
 High and Ultra need WebGL 2. Without it, the game falls back to its standard rendering. You can show the frame rate in the graphics menu.
@@ -64,5 +65,6 @@ High and Ultra need WebGL 2. Without it, the game falls back to its standard ren
 
 - Your progress and settings are stored in your browser. There is no account.
 - The game pauses when you switch to another tab or app.
+- You can switch between English and German in the menu and while paused. The game remembers your choice.
 - The layout adapts to portrait and landscape.
 - If your system is set to reduce motion, the game turns off screen shake and calms the backgrounds.

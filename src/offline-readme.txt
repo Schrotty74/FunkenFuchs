@@ -11,7 +11,8 @@ Deinen Fortschritt speichert der Browser. Lass die Datei am selben Ort liegen,
 sonst findet er ihn möglicherweise nicht wieder.
 
 Steuerung: Laufen mit Pfeiltasten oder A/D, springen mit Leertaste,
-Feuerball mit F, Pause mit P. Alles Weitere steht im Spiel unter "So geht's".
+Feuerball mit F, Pause mit P. Das Spiel startet auf Englisch. Mit EN und DE
+im Menü wechselst du die Sprache.
 
 ENGLISH
 1. Extract the ZIP file.
@@ -19,12 +20,11 @@ ENGLISH
 3. Double-click "Funkenfuchs.html". The game starts in your browser.
 
 You don't need an internet connection. The package is meant for Windows,
-macOS and Linux computers with an up-to-date browser. The in-game text is
-in German.
+macOS and Linux computers with an up-to-date browser.
 Your browser stores your progress. Keep the file in the same place, or the
 browser may not find your progress again.
 
 Controls: arrow keys or A/D to move, Space to jump, F to throw a fireball,
-P to pause.
+P to pause. Use EN and DE in the menu to change the language.
 
 https://github.com/Schrotty74/FunkenFuchs

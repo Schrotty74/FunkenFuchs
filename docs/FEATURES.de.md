@@ -12,6 +12,7 @@ Die zehn wichtigsten Funktionen stehen auf der [Hauptseite](../README.de.md#die-
 | Leben | 9 | 5 | 3 |
 | Gegner | weniger und langsamer | mehr | am meisten und am schnellsten |
 | Sturz in den Abgrund | kostet ein Herz | kostet ein Leben | kostet ein Leben |
+| Laternen als Zwischenstand | 1, in Boss-Leveln 2 | 1, in Boss-Leveln 2 | 1 |
 | Zeitlimit | keins | keins | 3 Minuten pro Level |
 
 Auf Leicht kostet ein Sturz erst dann ein Leben, wenn du nur noch ein Herz hast.
@@ -64,5 +65,6 @@ Hoch und Ultra brauchen WebGL 2. Fehlt es, zeichnet das Spiel ohne diese Effekte
 
 - Fortschritt und Einstellungen speichert dein Browser. Ein Konto gibt es nicht.
 - Wechselst du den Tab oder die App, pausiert das Spiel.
+- Im Menü und in der Pause wechselst du zwischen Englisch und Deutsch. Das Spiel merkt sich deine Wahl.
 - Das Spiel passt sich an Hoch- und Querformat an.
 - Hast du im System „Bewegung reduzieren“ eingeschaltet, wackelt das Bild nicht mehr und die Hintergründe werden ruhiger.

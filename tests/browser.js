@@ -1,6 +1,6 @@
 // Spielablauf im echten Browser, braucht Playwright. Aufruf: node tests/browser.js
 // Ablauf im Browser: Start, Pause, Grafikwechsel in der Pause, Sieg, naechstes Level, Game over, Finale
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),e=[];const p=await b.newPage({viewport:{width:900,height:600}});p.on('pageerror',x=>e.push(x.message));await p.addInitScript(()=>{if(!localStorage.getItem('fips-sonnensplitter-1'))localStorage.setItem('fips-sonnensplitter-1','{"diff":"leicht","done":{"dschungel:leicht":{"g":2,"s":70}}}')});await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(1500);
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),e=[];const p=await b.newPage({viewport:{width:900,height:600}});p.on('pageerror',x=>e.push(x.message));await p.addInitScript(()=>{if(!localStorage.getItem('fips-sonnensplitter-1'))localStorage.setItem('fips-sonnensplitter-1','{"lang":"de","diff":"leicht","done":{"dschungel:leicht":{"g":2,"s":70}}}')});await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(1500);
 const dlg=()=>p.$eval('#dlg',d=>d.hidden?null:d.innerText.replace(/\n+/g,' | '));const st=()=>p.evaluate(()=>[__fips.W.li,__fips.mode,document.getElementById('gl').style.visibility]);
 console.log('alter Spielstand',await p.$eval('.lv small',x=>x.textContent),await st());
 await p.click('#bHelp');await p.click('#box .big');

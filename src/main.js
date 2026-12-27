@@ -6,6 +6,15 @@
   let save = { diff: 'mittel', mute: false, done: {}, gfx: 'auto', fps: false };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
   if (!DIFF[save.diff]) save.diff = 'mittel';
+  if (!Object.hasOwn(Lang, save.lang)) save.lang = 'en'; /* Standardsprache */
+  const tr = (key, v = {}) => Lang[save.lang][key].replace(/\{(\w+)\}/g, (_, k) => v[k]), plain = key => tr(key).replace('\u00ad', '');
+  function labels() {
+    document.documentElement.lang = save.lang;
+    for (const e of document.querySelectorAll('[data-text]')) e.textContent = tr(e.dataset.text);
+    for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', tr(e.dataset.label));
+    $('lang').replaceChildren(...Object.keys(Lang).map(k => { const b = document.createElement('button'); b.id = 'l-' + k; b.lang = k; b.textContent = k.toUpperCase(); b.setAttribute('aria-label', Lang[k].language); b.setAttribute('aria-pressed', k === save.lang); b.onclick = () => { speak(k); $('l-' + k).focus({ preventScroll: true }); }; return b; }));
+  }
+  function speak(k) { save.lang = k; store(); labels(); cards(); }
   if (save.gfx !== 'auto' && !Gfx.LEVEL[save.gfx]) save.gfx = 'auto';
   /* Automatik: hoch anfangen, bei Rucklern herunterschalten */
   let autoLv = save.auto && Gfx.LEVEL[save.auto] ? save.auto : matchMedia('(pointer:coarse)').matches ? 'hoch' : 'ultra', G, glOn = false, dirty = true;
@@ -95,13 +104,13 @@
       SFX[k]?.();
       if (k === 'jump' || k === 'land') spark(x, y, k === 'land' ? 8 : 5, { a: -1.57, w: 3, s: 1.8, c: th.top[0], g: .06, z: 4 });
       else if (k === 'flap') spark(x, y, 10, { c: ['#fff', '#bfe9ff'], s: 2.4, g: .05 }); else if (k === 'swim') spark(x, y, 5, { c: ['#fff', '#bff4ff'], s: 1.6, g: -.05, k: 'o', z: 5 }); else if (k === 'fire') spark(x, y, 6, { c: ['#ffe27a', '#ff8a2e'], s: 2.4 }); else if (k === 'fizz' || k === 'singe') spark(x, y, k === 'fizz' ? 8 : 14, { c: ['#fff2b0', '#ff9a2a', '#e0481a'], s: 3, g: .05, life: 22 }); else if (k === 'pipe') spark(x, y, 14, { c: gold, a: -1.57, w: 1.6, s: 4, k: 's' });
-      else if (k === 'room') { chunks.clear(); parts = []; follow(true); if (v) toast('Schatzkammer', 'Sammle alle Diamanten. Das Rohr rechts bringt dich zurück.'); }
-      else if (k === 'coin') spark(x, y, 7, { c: v ? Art.JEWEL[v - 1] : gold, s: 2.6, g: .02, life: 24, k: 's' }); else if (k === 'gem') { spark(x, y, 26, { c: ['#fff', '#ff9be8', '#8df5ff'], s: 4.5, g: .04, k: 's', z: 6 }); pop(x, y, 'Edelstein ' + (v + 1)); }
-      else if (k === 'life') pop(x, y - 20, '+1 Leben'); else if (k === 'kill') { spark(x, y, 16, { c: [...th.en, '#fff'], s: 4 }); pop(x, y - 14, v); } else if (k === 'break') spark(x, y, 18, { c: ['#f0b868', '#b0713c', '#5a3020'], s: 5, g: .35, k: 'b', z: 8, r: 26 });
-      else if (k === 'hurt') { flash = 1; shake = 10; spark(x, y, 12, { c: ['#ff5a6a', '#ffc0c0'], s: 4 }); } else if (k === 'die') { shake = 14; flash = 1; } else if (k === 'splash') spark(x, y, 26, { a: -1.57, w: 1.5, s: 7, c: th.fluid, g: .3, z: 6 }); else if (k === 'back') pop(x, y - 10, '−1 Herz');
-      else if (k === 'check') { spark(x + 14, y - 26, 26, { c: gold, s: 4, g: .03, k: 's' }); pop(x, y - 70, 'Zwischenstand gesichert'); } else if (k === 'spring') spark(x, y, 10, { a: -1.57, w: 1.4, s: 4, c: th.en2 }); else if (k === 'power') { spark(x, y, 22, { c: gold, s: 4, k: 's' }); pop(x, y - 10, { H: '+1 Herz', W: 'Doppelsprung', S: 'Unverwundbar' }[v]); }
+      else if (k === 'room') { chunks.clear(); parts = []; follow(true); if (v) toast(tr('schatz'), tr('schatzInfo')); }
+      else if (k === 'coin') spark(x, y, 7, { c: v ? Art.JEWEL[v - 1] : gold, s: 2.6, g: .02, life: 24, k: 's' }); else if (k === 'gem') { spark(x, y, 26, { c: ['#fff', '#ff9be8', '#8df5ff'], s: 4.5, g: .04, k: 's', z: 6 }); pop(x, y, tr('popGem', { n: v + 1 })); }
+      else if (k === 'life') pop(x, y - 20, tr('popLife')); else if (k === 'kill') { spark(x, y, 16, { c: [...th.en, '#fff'], s: 4 }); pop(x, y - 14, v); } else if (k === 'break') spark(x, y, 18, { c: ['#f0b868', '#b0713c', '#5a3020'], s: 5, g: .35, k: 'b', z: 8, r: 26 });
+      else if (k === 'hurt') { flash = 1; shake = 10; spark(x, y, 12, { c: ['#ff5a6a', '#ffc0c0'], s: 4 }); } else if (k === 'die') { shake = 14; flash = 1; } else if (k === 'splash') spark(x, y, 26, { a: -1.57, w: 1.5, s: 7, c: th.fluid, g: .3, z: 6 }); else if (k === 'back') pop(x, y - 10, tr('popHurt'));
+      else if (k === 'check') { spark(x + 14, y - 26, 26, { c: gold, s: 4, g: .03, k: 's' }); pop(x, y - 70, tr('popSaved')); } else if (k === 'spring') spark(x, y, 10, { a: -1.57, w: 1.4, s: 4, c: th.en2 }); else if (k === 'power') { spark(x, y, 22, { c: gold, s: 4, k: 's' }); pop(x, y - 10, tr({ H: 'popHeart', W: 'popWings', S: 'popStar' }[v])); }
       else if (k === 'item' || k === 'pop') spark(x, y, 9, { c: gold, a: -1.57, w: 2, s: 3 }); else if (k === 'crack') spark(x, y, 5, { c: th.stone, s: 1.6, g: .25, r: 40 }); else if (k === 'crumble' || k === 'shatter') spark(x, y, 14, { c: th.stone, s: 3.4, g: .3, k: 'b', z: 7, r: 30 }); else if (k === 'puff') spark(x, y, 8, { c: th.en, s: 2.4 }); else if (k === 'geyser') spark(x, y, 14, { a: -1.57, w: .9, s: 6, c: th.fluid, g: .25, z: 6 });
-      else if (k === 'slam') { shake = 18; spark(x, y, 34, { a: -1.57, w: 3, s: 7, c: ['#ffd04a', '#ff7a1e', '#5a3a44'], g: .3, k: 'b', z: 9, r: 90 }); } else if (k === 'roar') { shake = 16; toast(bossN, 'Triff ihn mit Feuerbällen oder spring ihm auf den Kopf, wenn seine Flammen erlöschen'); } else if (k === 'bosshit') { shake = 14; spark(x, y, 30, { c: gold, s: 6 }); } else if (k === 'bossdie') { shake = 30; flash = -1; spark(x, y, 120, { c: ['#fff', '#ffd04a', '#ff7a1e', '#8a3040'], s: 10, g: .18, z: 10, life: 80, r: 80 }); toast(bossN + ' ist besiegt', 'Das Sonnentor steht offen'); } else if (k === 'win') spark(x, y - 20, 70, { c: gold, s: 7, g: .05, k: 's', life: 70, z: 7 });
+      else if (k === 'slam') { shake = 18; spark(x, y, 34, { a: -1.57, w: 3, s: 7, c: ['#ffd04a', '#ff7a1e', '#5a3a44'], g: .3, k: 'b', z: 9, r: 90 }); } else if (k === 'roar') { shake = 16; toast(bossN, tr('bossInfo')); } else if (k === 'bosshit') { shake = 14; spark(x, y, 30, { c: gold, s: 6 }); } else if (k === 'bossdie') { shake = 30; flash = -1; spark(x, y, 120, { c: ['#fff', '#ffd04a', '#ff7a1e', '#8a3040'], s: 10, g: .18, z: 10, life: 80, r: 80 }); toast(tr('bossDown', { boss: bossN }), tr('gateOpen')); } else if (k === 'win') spark(x, y - 20, 70, { c: gold, s: 7, g: .05, k: 's', life: 70, z: 7 });
     }
     W.ev.length = 0;
   }
@@ -188,7 +197,7 @@
   const meter = { n: 0, t0: 0, fps: 0, bad: 0, tried: null, lock: false };
   function measure(now) {
     if (!meter.t0 || now - meter.lastF > 400) { meter.t0 = now; meter.n = 0; } meter.lastF = now; meter.n++; const d = now - meter.t0; if (d < 1500) return;
-    meter.fps = Math.round((meter.n - 1) * 1000 / d); meter.t0 = 0; $('fps').textContent = meter.fps + ' Bilder/s, ' + G.name;
+    meter.fps = Math.round((meter.n - 1) * 1000 / d); meter.t0 = 0; $('fps').textContent = tr('fps', { n: meter.fps, name: tr('g' + Gfx.ORDER.find(k => Gfx.LEVEL[k] === G)) });
     if (save.gfx !== 'auto' || mode !== 'play' || meter.lock) return;
     if (meter.tried) { const [lv, f] = meter.tried; meter.tried = null; if (meter.fps < f * 1.12) { autoLv = lv; meter.lock = true; regfx(); return; } save.auto = autoLv; store(); }
     meter.bad = meter.fps < 50 ? meter.bad + 1 : 0; const i = Gfx.ORDER.indexOf(autoLv);
@@ -197,8 +206,8 @@
   function regfx() { const c = { ...cam }; vault = null; size(); layers = Art.layers(LEVELS[W.li].id, G.bg); follow(true); if (mode === 'menu') Object.assign(cam, c); $('fps').hidden = !save.fps; }
   function graphics(back) {
     const row = (k, n, i) => `<button class="opt" id="g-${k}" aria-pressed="${save.gfx === k}"><b>${n}</b><span>${i}</span></button>`;
-    dlg('Grafik', `<div class="opts">${row('auto', 'Automatisch', 'Wählt die Stufe für dein Gerät und schaltet herunter, wenn es ruckelt. Gerade: ' + Gfx.LEVEL[autoLv].name + '.')}${Gfx.ORDER.map(k => row(k, Gfx.LEVEL[k].name, Gfx.LEVEL[k].info)).join('')}</div><p class="chip" id="chip"></p>`, [['Fertig', back, 1], [save.fps ? 'Bildrate ausblenden' : 'Bildrate anzeigen', () => { save.fps = !save.fps; store(); regfx(); graphics(back); }]]);
-    Gfx.init($('gl')); $('chip').textContent = Gfx.ok ? 'Grafikchip laut Browser: ' + Gfx.chip.slice(0, 90) : 'WebGL 2 ist hier nicht verfügbar. Hoch und Ultra laufen ohne die Effekte vom Grafikchip.';
+    dlg(tr('graphics'), `<div class="opts">${row('auto', tr('gAuto'), tr('gAutoInfo', { name: tr('g' + autoLv) }))}${Gfx.ORDER.map(k => row(k, tr('g' + k), tr('g' + k + 'Info'))).join('')}</div><p class="chip" id="chip"></p>`, [[tr('done'), back, 1], [tr(save.fps ? 'fpsHide' : 'fpsShow'), () => { save.fps = !save.fps; store(); regfx(); graphics(back); }]]);
+    Gfx.init($('gl')); $('chip').textContent = Gfx.ok ? tr('chip', { name: Gfx.chip.slice(0, 90) }) : tr('noChip');
     for (const k of ['auto', ...Gfx.ORDER]) $('g-' + k).onclick = () => { save.gfx = k; if (k === 'auto') { meter.lock = false; meter.bad = 0; meter.tried = null; } store(); regfx(); graphics(back); $('g-' + k).focus({ preventScroll: true }); };
   }
 
@@ -229,9 +238,9 @@
   }
   const isTouch = matchMedia('(pointer:coarse)').matches;
   function show(m) { mode = m; swap(); $('menu').hidden = m !== 'menu'; $('hud').hidden = m === 'menu'; $('touch').hidden = !(isTouch && m === 'play'); release(); }
-  function start(li) { audio(); load(li, save.diff); close(); show('play'); hud(true); toast(LEVELS[li].name, 'Level ' + (li + 1) + ' von ' + LEVELS.length + ', ' + DIFF[save.diff].name); }
+  function start(li) { audio(); load(li, save.diff); close(); show('play'); hud(true); toast(plain(LEVELS[li].id), tr('levelOf', { n: li + 1, all: LEVELS.length, diff: tr(save.diff) })); }
   function menu() { close(); $('bossbar').hidden = true; load(sel, save.diff); show('menu'); cards(true); }
-  function pause() { if (mode !== 'play') return; show('pause'); dlg('Pause', '', [['Weiter', resume, 1], ['Level neu starten', () => start(W.li)], ['Grafik', () => graphics(() => { close(); mode = 'play'; pause(); })], ['Zum Menü', menu]]); }
+  function pause() { if (mode !== 'play') return; show('pause'); const redo = () => { close(); mode = 'play'; pause(); }; dlg(tr('pause'), '', [[tr('resume'), resume, 1], [tr('restart'), () => start(W.li)], [tr('graphics'), () => graphics(redo)], ...Object.keys(Lang).filter(k => k !== save.lang).map(k => [Lang[k].language, () => { speak(k); redo(); }]), [tr('toMenu'), menu]]); }
   function resume() { close(); show('play'); audio(); }
   const close = () => { $('dlg').hidden = true; };
   function dlg(title, body, btns) { const b = $('box'); b.innerHTML = `<h2>${title}</h2>${body}<div class="btns"></div>`; btns.forEach(([l, f, big], i) => { const k = document.createElement('button'); k.textContent = l; if (big) k.className = 'big'; k.onclick = f; b.lastChild.append(k); if (!i) setTimeout(() => k.focus({ preventScroll: true })); }); $('dlg').hidden = false; }
@@ -239,11 +248,11 @@
   function won() {
     const L = LEVELS[W.li], g = W.gems.filter(g => g.g).length, s = W.time / 60, k = L.id + ':' + W.diff, old = save.done[k]; save.done[k] = { g: Math.max(g, old?.g || 0), s: Math.min(s, old?.s || 1e9) }; store();
     const last = W.li === LEVELS.length - 1, li = W.li; sel = last ? li : li + 1; show('end');
-    dlg(last ? 'Die Sonne scheint wieder' : 'Level geschafft', `<p>${last ? 'Fips hat den letzten Splitter. Alle zehn Welten haben ihr Licht zurück.' : 'Ein Sonnensplitter mehr. Weiter geht es im Level ' + LEVELS[li + 1].name + '.'}</p><dl class="stats"><div><dt>Zeit</dt><dd class="num">${mmss(s)}</dd></div><div><dt>Funken</dt><dd class="num">${W.coins - W.dia}/${W.cs.filter(c => !c.b).length + Object.values(W.q).filter(q => q === 'Q').length}</dd></div><div><dt>Edelsteine</dt><dd class="num">${g}/3</dd></div><div><dt>Diamanten</dt><dd class="num">${W.dia}/${W.cs.filter(c => c.b).length}</dd></div><div><dt>Punkte</dt><dd class="num">${W.score}</dd></div></dl>`, last ? [['Zum Menü', menu, 1], ['Noch einmal', () => start(li)]] : [['Nächstes Level', () => start(li + 1), 1], ['Noch einmal', () => start(li)], ['Zum Menü', menu]]);
+    dlg(tr(last ? 'wonAll' : 'won'), `<p>${last ? tr('wonAllInfo') : tr('wonInfo', { name: plain(LEVELS[li + 1].id) })}</p><dl class="stats"><div><dt>${tr('time')}</dt><dd class="num">${mmss(s)}</dd></div><div><dt>${tr('sparks')}</dt><dd class="num">${W.coins - W.dia}/${W.cs.filter(c => !c.b).length + Object.values(W.q).filter(q => q === 'Q').length}</dd></div><div><dt>${tr('gems')}</dt><dd class="num">${g}/3</dd></div><div><dt>${tr('diamonds')}</dt><dd class="num">${W.dia}/${W.cs.filter(c => c.b).length}</dd></div><div><dt>${tr('points')}</dt><dd class="num">${W.score}</dd></div></dl>`, last ? [[tr('toMenu'), menu, 1], [tr('again'), () => start(li)]] : [[tr('next'), () => start(li + 1), 1], [tr('again'), () => start(li)], [tr('toMenu'), menu]]);
   }
   function lost() {
     if (W.lives > 0) { W = Sim.respawn(W); chunks.clear(); parts = []; follow(true); hud(true); if (DIFF[W.diff].time && W.time > (DIFF[W.diff].time - 45) * 60) W.time = (DIFF[W.diff].time - 45) * 60; return; }
-    const li = W.li; show('end'); dlg('Keine Leben mehr', `<p>Fips braucht eine Pause.${W.diff !== 'leicht' ? ' Auf einer leichteren Stufe hast du mehr Herzen und mehr Leben.' : ' Versuch es gleich noch einmal.'}</p>`, [['Level neu starten', () => start(li), 1], ['Zum Menü', menu]]);
+    const li = W.li; show('end'); dlg(tr('lost'), `<p>${tr(W.diff !== 'leicht' ? 'lostInfo' : 'lostEasy')}</p>`, [[tr('restart'), () => start(li), 1], [tr('toMenu'), menu]]);
   }
 
   /* ---------- Menü ---------- */
@@ -253,15 +262,15 @@
   function paintThumbs() { const i = thumbs.indexOf(null); if (i < 0) { painting = false; return; } painting = true; if (mode === 'menu') { thumb(i); $('levels').children[i]?.querySelector('canvas').getContext('2d').drawImage(thumbs[i], 0, 0); } setTimeout(paintThumbs, mode === 'menu' ? 30 : 600); }
   function cards(jump) {
     const keep = $('levels').scrollLeft;
-    $('levels').replaceChildren(...LEVELS.map((L, i) => { const b = document.createElement('button'), d = save.done[L.id + ':' + save.diff]; b.className = 'lv'; b.id = 'lv-' + L.id; b.setAttribute('aria-pressed', i === sel); const c = Art.cv(384, 240); if (thumbs[i]) c.getContext('2d').drawImage(thumbs[i], 0, 0); else { const g = c.getContext('2d'); g.fillStyle = Art.lin(g, 0, 0, 0, 240, ...TH[L.id].sky); g.fillRect(0, 0, 384, 240); } const s = document.createElement('span'), m = document.createElement('small'); s.textContent = i + 1 + ' ' + L.name.replace('Smaragd', 'Smaragd\u00ad'); m.textContent = d ? `Geschafft, ${d.g}/3 Edelsteine` : 'Noch offen'; b.append(c, s, m); b.onclick = () => { if (sel === i) return start(i); sel = i; load(i, save.diff); for (const k of $('levels').children) k.setAttribute('aria-pressed', k === b); }; return b; }));
+    $('levels').replaceChildren(...LEVELS.map((L, i) => { const b = document.createElement('button'), d = save.done[L.id + ':' + save.diff]; b.className = 'lv'; b.id = 'lv-' + L.id; b.setAttribute('aria-pressed', i === sel); const c = Art.cv(384, 240); if (thumbs[i]) c.getContext('2d').drawImage(thumbs[i], 0, 0); else { const g = c.getContext('2d'); g.fillStyle = Art.lin(g, 0, 0, 0, 240, ...TH[L.id].sky); g.fillRect(0, 0, 384, 240); } const s = document.createElement('span'), m = document.createElement('small'); s.textContent = i + 1 + ' ' + tr(L.id); m.textContent = d ? tr('cleared', { n: d.g }) : tr('open'); b.append(c, s, m); b.onclick = () => { if (sel === i) return start(i); sel = i; load(i, save.diff); for (const k of $('levels').children) k.setAttribute('aria-pressed', k === b); }; return b; }));
     $('levels').scrollLeft = keep; if (jump) { const b = $('levels').children[sel], L = $('levels'); L.scrollLeft = b.offsetLeft - (L.clientWidth - b.offsetWidth) / 2; }
     if (!painting) paintThumbs();
-    $('diff').replaceChildren(...Object.entries(DIFF).map(([k, D]) => { const b = document.createElement('button'); b.id = 'd-' + k; b.textContent = D.name; b.setAttribute('aria-pressed', k === save.diff); b.onclick = () => { save.diff = k; store(); cards(); $('d-' + k).focus(); }; return b; }));
-    $('dinfo').textContent = { leicht: '5 Herzen, 9 Leben, langsame Gegner. Ein Sturz kostet nur ein Herz.', mittel: '3 Herzen, 5 Leben, mehr Gegner. Ein Sturz kostet ein Leben.', schwer: '2 Herzen, 3 Leben, schnelle Gegner, 3 Minuten Zeit, nur eine Laterne.' }[save.diff];
+    $('diff').replaceChildren(...Object.keys(DIFF).map(k => { const b = document.createElement('button'); b.id = 'd-' + k; b.textContent = tr(k); b.setAttribute('aria-pressed', k === save.diff); b.onclick = () => { save.diff = k; store(); cards(); $('d-' + k).focus(); }; return b; }));
+    $('dinfo').textContent = tr(save.diff + 'Info');
   }
   function help() {
-    dlg('So geht’s', `<dl class="help"><dt>Laufen</dt><dd>Pfeiltasten oder A und D</dd><dt>Springen</dt><dd>Leertaste, W oder Pfeil hoch. Länger halten heißt höher springen. Unter Wasser schwimmst du mit jedem Druck ein Stück nach oben.</dd><dt>Feuern</dt><dd>F, X oder Umschalttaste wirft Feuerbälle. Fünf Treffer schaden einem Endgegner so viel wie ein Sprung auf den Kopf.</dd><dt>Runter</dt><dd>Pfeil runter oder S lässt dich durch Stege fallen.</dd><dt>Pause, Ton</dt><dd>P und M. Am Handy nutzt du die Knöpfe auf dem Bildschirm.</dd>
-    <dt><canvas width="80" height="80" data-i="R"></canvas></dt><dd>Leuchtendes Rohr: Spring oben hinein und du rutschst in eine Schatzkammer voller Diamanten.</dd><dt><canvas width="80" height="80" data-i="H"></canvas></dt><dd>Herz: ein Treffer mehr</dd><dt><canvas width="80" height="80" data-i="W"></canvas></dt><dd>Flügel: Doppelsprung bis zum nächsten Treffer</dd><dt><canvas width="80" height="80" data-i="S"></canvas></dt><dd>Stern: neun Sekunden unverwundbar</dd><dt><canvas width="80" height="80" data-i="s"></canvas></dt><dd>Stachelpanzer nie anspringen, hier hilft nur Feuer oder ein Stern. Alle anderen Gegner besiegst du auch mit einem Sprung auf den Kopf.</dd><dt><canvas width="80" height="80" data-i="G"></canvas></dt><dd>Drei Edelsteine sind in jedem Level versteckt. 100 Funken oder Diamanten geben ein Leben.</dd></dl>`, [['Alles klar', close, 1]]);
+    const word = ['hRun', 'hJump', 'hFire', 'hDown', 'hPause'].map(k => `<dt>${tr(k)}</dt><dd>${tr(k + 'Info')}</dd>`), pic = [['R', 'hPipe'], ['H', 'hHeart'], ['W', 'hWings'], ['S', 'hStar'], ['s', 'hSpiky'], ['G', 'hGems']].map(([i, k]) => `<dt><canvas width="80" height="80" data-i="${i}"></canvas></dt><dd>${tr(k)}</dd>`);
+    dlg(tr('howTo'), `<dl class="help">${word.join('')}${pic.join('')}</dl>`, [[tr('ok'), close, 1]]);
     for (const c of $('box').querySelectorAll('canvas')) { const g = c.getContext('2d'), i = c.dataset.i; if (i === 's') { g.translate(38, 66); g.scale(1.1, 1.1); Art.foe(g, { t: 's', id: 1 }, 'dschungel', 0); } else if (i === 'R') { g.scale(.72, .72); Art.pipe(g, 'dschungel', 8, 30, 74, 0, false, 40); } else if (i === 'G') Art.shard(g, 40, 40, 32, 9, ['#fff', '#ffb0f0', '#e65ad0', '#8a2fb8']); else { g.scale(1.5, 1.5); Art.item(g, i, 26, 27, 0); } }
   }
   $('start').onclick = () => start(sel); $('bHelp').onclick = help; $('bGfx').onclick = () => graphics(close); $('bPause').onclick = pause; $('bMute').onclick = e => { mute(); e.currentTarget.blur(); };
@@ -282,7 +291,7 @@
     if (mode === 'pause' || mode === 'end') { if (!parts.length && !pops.length && !shake && !flash && !dirty) return; }
     dirty = false; draw(); if (glOn && mode !== 'menu' && !Gfx.present(cvs, area(), t, G.gl, Math.max(0, flash))) { glOn = false; swap(); } measure(now); music(); if (mode !== 'menu') hud(); else { heroC.setTransform(1, 0, 0, 1, 0, 0); heroC.clearRect(0, 0, 720, 720); heroC.translate(440, 706); heroC.scale(9.6, 9.6); Art.fox(heroC, { t }); }
   }
-  size(); load(sel, save.diff); $('fps').hidden = !save.fps; cards(); muteIcon();
+  size(); load(sel, save.diff); $('fps').hidden = !save.fps; labels(); cards(); muteIcon();
   icon($('iFox'), g => { g.translate(24, 108); g.scale(1.75, 1.75); Art.fox(g, { t: 20 }); }); icon($('iCoin'), g => Art.shard(g, 32, 32, 27, 9));
   window.__fips = { get W() { return W; }, set W(v) { W = v; }, start, follow, get mode() { return mode; }, get G() { return G; }, get gl() { return glOn; }, graphics }; /* für die automatischen Tests */
   requestAnimationFrame(frame);

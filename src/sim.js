@@ -2,9 +2,9 @@
 const Sim = (() => {
   const T = 48, H = 16;
   const DIFF = {
-    leicht: { name: 'Leicht', hp: 5, lives: 9, spd: .7, tier: 0, safe: true, time: 0, boss: 3, crumble: 60, coyote: 10 },
-    mittel: { name: 'Mittel', hp: 3, lives: 5, spd: 1, tier: 1, safe: false, time: 0, boss: 4, crumble: 38, coyote: 7 },
-    schwer: { name: 'Schwer', hp: 2, lives: 3, spd: 1.3, tier: 2, safe: false, time: 180, boss: 5, crumble: 24, coyote: 5 }
+    leicht: { hp: 5, lives: 9, spd: .7, tier: 0, safe: true, time: 0, boss: 3, crumble: 60, coyote: 10 },
+    mittel: { hp: 3, lives: 5, spd: 1, tier: 1, safe: false, time: 0, boss: 4, crumble: 38, coyote: 7 },
+    schwer: { hp: 2, lives: 3, spd: 1.3, tier: 2, safe: false, time: 180, boss: 5, crumble: 24, coyote: 5 }
   };
   /* Level-Sprache. Jede Zeile ist ein Abschnitt:
      "Länge/Bodenhöhe[/Deckendicke] Dinge…"  oder  "~Länge[/Deckendicke] Dinge…" für einen Abgrund.
@@ -14,7 +14,7 @@ const Sim = (() => {
      w Läufer  h Hüpfer  f Flieger  s Stachelpanzer  t Werfer  I Zapfen  L Feuerball  K Laterne  E Ziel  X Endgegner
      R Rohr zur Schatzkammer (in der Kammer: Rohr zurück)  D Diamantenfeld xBreite yHöhe */
   const LEVELS = [
-    { id: 'dschungel', name: 'Smaragddschungel', fluid: 'water', map: [
+    { id: 'dschungel', fluid: 'water', map: [
       '15/4 c7,0x4',
       '13/4 B3,3 Q4,3 B5,3 w8 Q9,3',
       '~3 a0,2',
@@ -39,7 +39,7 @@ const Sim = (() => {
       '14/4 #4,0x2y1 #6,0x2y2 #8,0x2y3 G9,5 w12 h11+ f6,5*',
       '~3 a0,2',
       '18/4 S3,3 w6 w9 c5,0x6 w11+ E15'] },
-    { id: 'hoehle', name: 'Kristallhöhle', fluid: 'acid', map: [
+    { id: 'hoehle', fluid: 'acid', map: [
       '14/4/3 c6,0x4',
       '12/4/4 w5 Q4,3 Q8,3 w10+',
       '~3/3 a0,1',
@@ -64,7 +64,7 @@ const Sim = (() => {
       '~4/3 a0,2',
       '9/6/2 s4 Q6,3 c2,0x2',
       '18/4/3 I4,8 I7,8 t10 c4,0x5 E15'] },
-    { id: 'wueste', name: 'Sonnenruinen', fluid: 'sand', map: [
+    { id: 'wueste', fluid: 'sand', map: [
       '14/4 c7,0x3',
       '12/4 #3,0x2y1 #5,0x2y2 w9 c5,2x2 Q9,3',
       '~4 a0,2',
@@ -89,7 +89,7 @@ const Sim = (() => {
       '10/5 #4,0x1y3 G6,0 h7 Q2,3 c5,0x1',
       '~4 a0,2 f2,2+',
       '18/4 ^4x2 w8 s11+ c6,0x4 E15'] },
-    { id: 'eis', name: 'Polarlichtgipfel', fluid: 'ice', ice: 1, map: [
+    { id: 'eis', fluid: 'ice', ice: 1, map: [
       '14/4 c6,0x4',
       '11/4 w6 Q4,3 Q5,3',
       '~3 a0,2',
@@ -115,7 +115,7 @@ const Sim = (() => {
       '9/4 w4 h6 Q3,3 S4,3 c5,0x3',
       '~4 a0,2',
       '18/5 w5 s8 w11+ c5,0x5 E15'] },
-    { id: 'vulkan', name: 'Glutkrater', fluid: 'lava', boss: 'Magmor', map: [
+    { id: 'vulkan', fluid: 'lava', boss: 'Magmor', map: [
       '13/4 c6,0x3',
       '~3 a0,3 L1',
       '10/4 w4 w7 Q4,3 H5,3',
@@ -138,7 +138,7 @@ const Sim = (() => {
       '~10 C1,0x2 C4,1x2 C7,0x2 L3 L6+ c1,1x2 c4,2x2 c7,1x2',
       '10/5 K1 H4,3 H6,3 c4,0x3',
       '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
-    { id: 'riff', name: 'Korallenriff', fluid: 'ink', swim: 1, map: [
+    { id: 'riff', fluid: 'ink', swim: 1, map: [
       '14/4 c6,1x4',
       '12/4/2 f6,3 w8 c3,4x4',
       '~5/2 a0,2 f2,5+',
@@ -159,7 +159,7 @@ const Sim = (() => {
       '10/6/2 S4,3 w6 w8 f5,5',
       '~4/2 a0,3',
       '18/4 t8 c3,2x8 s11+ E15'] },
-    { id: 'wolken', name: 'Wolkenschloss', fluid: 'sky', map: [
+    { id: 'wolken', fluid: 'sky', map: [
       '14/4 c7,0x4',
       '~3 a0,2',
       '10/5 w5 Q3,3 Q6,3',
@@ -182,7 +182,7 @@ const Sim = (() => {
       '10/4 J3 P5,5x3 G6,7 c5,6x3 w7',
       '~4 a0,2',
       '18/5 S3,3 w6 w8 t11+ c5,0x5 E15'] },
-    { id: 'zucker', name: 'Bonbontal', fluid: 'syrup', map: [
+    { id: 'zucker', fluid: 'syrup', map: [
       '14/4 c6,0x5',
       '12/4 B3,3 Q4,3 H5,3 w8',
       '~4 a0,3',
@@ -205,7 +205,7 @@ const Sim = (() => {
       '10/4 J4 P5,5x4 G7,7 t8 ^6x1+',
       '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2 f6,3*',
       '18/4 h6 w8 w11+ c5,0x6 E15'] },
-    { id: 'spuk', name: 'Spukwald', fluid: 'swamp', map: [
+    { id: 'spuk', fluid: 'swamp', map: [
       '13/4 c6,0x4',
       '11/4 w6 f8,2 Q4,3',
       '~3 a0,2',
@@ -227,7 +227,7 @@ const Sim = (() => {
       '11/4 P2,2x3 P6,4x3 c6,5x3 G7,7 w8',
       '~4 a0,2 f2,3*',
       '18/4 S3,3 w6 h9 f8,3 s12+ c5,0x5 E15'] },
-    { id: 'stern', name: 'Sternenstation', fluid: 'plasma', low: 1, boss: 'Nox', map: [
+    { id: 'stern', fluid: 'plasma', low: 1, boss: 'Nox', map: [
       '14/4 c6,0x4',
       '~4 a0,3',
       '10/5 w5 Q3,3 H6,3',

@@ -1,10 +1,10 @@
 /* ===== Grafikstufen und Effekte auf dem Grafikchip (WebGL 2; auf Apple-Geräten läuft das über Metal) ===== */
 const Gfx = (() => {
   const LEVEL = {
-    niedrig: { name: 'Niedrig', info: 'Für ältere Geräte und lange Akkulaufzeit. Geringe Auflösung, wenige Teilchen.', dpr: 1, px: 1.2e6, tex: 1, bg: .6, motes: .35, parts: 110, mul: .5, gl: 0, fx: 0 },
-    mittel: { name: 'Mittel', info: 'Scharfes Bild mit den normalen Effekten.', dpr: 1.5, px: 2.6e6, tex: 1.5, bg: .8, motes: .7, parts: 260, mul: .8, gl: 0, fx: 0 },
-    hoch: { name: 'Hoch', info: 'Volle Schärfe, dazu Leuchten und Farbstimmung vom Grafikchip.', dpr: 2, px: 5e6, tex: 2, bg: 1, motes: 1, parts: 460, mul: 1, gl: 1, fx: 0 },
-    ultra: { name: 'Ultra', info: 'Alles an: Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere und Sternschnuppen, Vordergrund, doppelt so viele Teilchen.', dpr: 3, px: 8.5e6, tex: 2.5, bg: 1.5, motes: 2, parts: 1000, mul: 1.9, gl: 2, fx: 1 }
+    niedrig: { dpr: 1, px: 1.2e6, tex: 1, bg: .6, motes: .35, parts: 110, mul: .5, gl: 0, fx: 0 },
+    mittel: { dpr: 1.5, px: 2.6e6, tex: 1.5, bg: .8, motes: .7, parts: 260, mul: .8, gl: 0, fx: 0 },
+    hoch: { dpr: 2, px: 5e6, tex: 2, bg: 1, motes: 1, parts: 460, mul: 1, gl: 1, fx: 0 },
+    ultra: { dpr: 3, px: 8.5e6, tex: 2.5, bg: 1.5, motes: 2, parts: 1000, mul: 1.9, gl: 2, fx: 1 }
   };
   const ORDER = Object.keys(LEVEL);
   /* je Welt: Schwelle und Stärke des Leuchtens, Flimmern, Lichtquelle (x, y von oben), Strahlenstärke, Farbton */

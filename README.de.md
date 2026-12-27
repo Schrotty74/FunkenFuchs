@@ -8,13 +8,13 @@
 
 Funkenfuchs ist ein Jump'n'Run für den Browser. Du spielst Fips, einen kleinen Fuchs mit türkisem Schal, und bringst zehn Welten ihr Licht zurück. Dabei rennst und springst du, wirfst Feuerbälle und rutschst durch Rohre in unterirdische Schatzkammern.
 
-Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts.
+Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. Es startet auf Englisch, im Menü und in der Pause kannst du auf Deutsch umschalten.
 
-![Hauptmenü mit allen zehn Leveln](docs/images/menu.jpg)
+![Hauptmenü mit allen zehn Leveln](docs/images/de/menu.jpg)
 
 | Korallenriff | Schatzkammer | Endgegner Nox |
 |---|---|---|
-| ![Fips auf dem Meeresgrund zwischen Korallen und Quallen](docs/images/coral-reef.jpg) | ![Fips sammelt unter der Erde Diamanten](docs/images/treasure-chamber.jpg) | ![Fips wirft vor einem Ringplaneten Feuerbälle auf Nox](docs/images/boss-nox.jpg) |
+| ![Fips auf dem Meeresgrund zwischen Korallen und Quallen](docs/images/de/coral-reef.jpg) | ![Fips sammelt unter der Erde Diamanten](docs/images/de/treasure-chamber.jpg) | ![Fips wirft vor einem Ringplaneten Feuerbälle auf Nox](docs/images/de/boss-nox.jpg) |
 
 ## Die 10 wichtigsten Funktionen
 
@@ -88,6 +88,7 @@ Der komplette Quellcode liegt in [`src/`](src):
 | Datei | Inhalt |
 |---|---|
 | `page.html` | Aufbau und Gestaltung der Seite |
+| `lang.js` | Alle Texte im Spiel auf Englisch und Deutsch |
 | `sim.js` | Spielregeln, Physik und alle Level |
 | `art.js` | Figuren, Texturen und Hintergründe |
 | `gfx.js` | Grafikstufen und WebGL-Effekte |
@@ -99,7 +100,7 @@ Wenn du das Spiel verändern willst, bearbeite diese Dateien und baue `index.htm
 node build.js
 ```
 
-Danach kannst du `index.html` direkt im Browser öffnen. Mit `node build.js offline` entsteht in `dist/` die Offline-Version, in der die Schriften schon enthalten sind. Die Level stehen als kurze Textzeilen in `sim.js`, der Kommentar darüber erklärt die Schreibweise.
+Danach kannst du `index.html` direkt im Browser öffnen. Mit `node build.js offline` entsteht in `dist/` die Offline-Version, in der die Schriften schon enthalten sind. Die Level stehen als kurze Textzeilen in `sim.js`, der Kommentar darüber erklärt die Schreibweise. Für eine weitere Sprache kopierst du in `lang.js` einen der Blöcke und übersetzt ihn. Der Umschalter im Menü zeigt sie dann von selbst an.
 
 Diese Prüfungen brauchen keine weiteren Pakete:
 
@@ -108,6 +109,7 @@ node tests/level.js index.html 0 leicht   # sucht einen Weg durch Level 1 auf Le
 node tests/kammern.js index.html 0        # Schatzkammer von Level 1
 node tests/gegenstaende.js index.html     # Gegenstände fallen an erreichbare Stellen
 node tests/feuer.js index.html            # Feuerbälle gegen alle Gegner
+node tests/sprachen.js                    # jede Sprache enthält alle Texte
 ```
 
 `node tests/browser.js` klickt sich in einem echten Browser durch die Menüs und braucht dafür [Playwright](https://playwright.dev).

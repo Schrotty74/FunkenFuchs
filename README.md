@@ -8,13 +8,13 @@
 
 Funkenfuchs ("spark fox") is a side-scrolling platformer that runs in the browser. You play Fips, a small fox with a teal scarf, and bring the light back to ten worlds. Run, jump, throw fireballs, and drop into pipes to raid the treasure chambers below.
 
-It works on phones, tablets and computers, with nothing to install. The in-game text is in German.
+It works on phones, tablets and computers, with nothing to install. The game starts in English, and you can switch to German in the menu or while paused.
 
-![Main menu with all ten levels](docs/images/menu.jpg)
+![Main menu with all ten levels](docs/images/en/menu.jpg)
 
 | Coral reef | Treasure chamber | Nox, the final boss |
 |---|---|---|
-| ![Fips on the sea floor among corals and jellyfish](docs/images/coral-reef.jpg) | ![Fips collecting diamonds underground](docs/images/treasure-chamber.jpg) | ![Fips throwing fireballs at Nox in front of a ringed planet](docs/images/boss-nox.jpg) |
+| ![Fips on the sea floor among corals and jellyfish](docs/images/en/coral-reef.jpg) | ![Fips collecting diamonds underground](docs/images/en/treasure-chamber.jpg) | ![Fips throwing fireballs at Nox in front of a ringed planet](docs/images/en/boss-nox.jpg) |
 
 ## Top 10 features
 
@@ -88,6 +88,7 @@ The full source is in [`src/`](src):
 | File | Contents |
 |---|---|
 | `page.html` | Page structure and styles |
+| `lang.js` | All in-game text in English and German |
 | `sim.js` | Game rules, physics and all levels |
 | `art.js` | Characters, textures and backgrounds |
 | `gfx.js` | Graphics settings and WebGL effects |
@@ -99,7 +100,7 @@ To change the game, edit these files and rebuild `index.html` with [Node.js](htt
 node build.js
 ```
 
-You can then open `index.html` directly in a browser. `node build.js offline` creates the offline version in `dist/`, with the fonts included. The levels are short lines of text in `sim.js`, and the comment above them explains the notation.
+You can then open `index.html` directly in a browser. `node build.js offline` creates the offline version in `dist/`, with the fonts included. The levels are short lines of text in `sim.js`, and the comment above them explains the notation. To add a language, copy one of the blocks in `lang.js` and translate it. The switch in the menu picks it up automatically.
 
 These checks need no extra packages:
 
@@ -108,6 +109,7 @@ node tests/level.js index.html 0 leicht   # finds a route through level 1 on eas
 node tests/kammern.js index.html 0        # treasure chamber of level 1
 node tests/gegenstaende.js index.html     # items fall where you can reach them
 node tests/feuer.js index.html            # fireballs against all enemies
+node tests/sprachen.js                    # every language has all the texts
 ```
 
 `node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev).
