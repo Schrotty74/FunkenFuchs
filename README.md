@@ -2,7 +2,7 @@
 
 <h1 align="center">Funkenfuchs</h1>
 
-<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Play in your browser: schrotty74.github.io/FunkenFuchs</a></b></p>
+<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Play in your browser: schrotty74.github.io/FunkenFuchs</a></b><br><a href="https://github.com/Schrotty74/FunkenFuchs/releases/latest">Download the offline version</a></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
@@ -60,7 +60,7 @@ To change the game, edit these files and rebuild `index.html` with [Node.js](htt
 node build.js
 ```
 
-You can then open `index.html` directly in a browser. The levels are short lines of text in `sim.js`, and the comment above them explains the notation.
+You can then open `index.html` directly in a browser. `node build.js offline` creates the offline version in `dist/`, with the fonts included. The levels are short lines of text in `sim.js`, and the comment above them explains the notation.
 
 These checks need no extra packages:
 
@@ -75,4 +75,4 @@ node tests/feuer.js index.html            # fireballs against all enemies
 
 ## License
 
-Funkenfuchs is released under the [MIT License](LICENSE). You can copy, change, share and sell it, as long as you keep the copyright and license notice. The Lilita One and Nunito fonts are loaded from Google Fonts and have their own license, the SIL Open Font License.
+Funkenfuchs is released under the [MIT License](LICENSE). You can copy, change, share and sell it, as long as you keep the copyright and license notice. The Lilita One and Nunito fonts have their own license, the [SIL Open Font License](src/fonts). The web version loads them from Google Fonts, while the offline version includes them.
