@@ -1,0 +1,78 @@
+<p align="center"><img src="docs/images/icon.svg" width="120" alt="Icon von Funkenfuchs: der Fuchs Fips vor der Sonne"></p>
+
+<h1 align="center">Funkenfuchs</h1>
+
+<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Direkt im Browser spielen: schrotty74.github.io/FunkenFuchs</a></b></p>
+
+<p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
+
+Funkenfuchs ist ein Jump'n'Run für den Browser. Du spielst Fips, einen kleinen Fuchs mit türkisem Schal, und bringst zehn Welten ihr Licht zurück. Dabei rennst und springst du, wirfst Feuerbälle und rutschst durch Rohre in unterirdische Schatzkammern.
+
+Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts.
+
+![Hauptmenü mit allen zehn Leveln](docs/images/menu.jpg)
+
+| Korallenriff | Schatzkammer | Endgegner Nox |
+|---|---|---|
+| ![Fips auf dem Meeresgrund zwischen Korallen und Quallen](docs/images/coral-reef.jpg) | ![Fips sammelt unter der Erde Diamanten](docs/images/treasure-chamber.jpg) | ![Fips wirft vor einem Ringplaneten Feuerbälle auf Nox](docs/images/boss-nox.jpg) |
+
+## Die 10 wichtigsten Funktionen
+
+1. Zehn Level mit eigenem Thema, vom Dschungel über die Kristallhöhle bis zu Bonbontal und Raumstation
+2. Leicht, Mittel und Schwer mit unterschiedlich vielen Herzen, Leben und Gegnern, auf Schwer auch mit Zeitlimit
+3. In jedem Level ein Rohr, das in eine Schatzkammer voller Diamanten führt
+4. Feuerbälle gegen normale Gegner und Endgegner
+5. Zwei Endgegner: Magmor in Level 5 und Nox in Level 10
+6. Schwimmen im Korallenriff, rutschiges Eis auf den Gipfeln und geringe Schwerkraft im All
+7. Grafikstufen von Niedrig bis Ultra und eine Automatik, die bei Rucklern herunterschaltet
+8. Leucht- und Farbeffekte auf dem Grafikchip über WebGL 2
+9. Steuerung per Touch, Tastatur oder Gamepad
+10. Figuren, Landschaften, Musik und Geräusche entstehen vollständig im Code
+
+[Alle weiteren Funktionen](docs/FEATURES.de.md)
+
+## Steuerung
+
+| Aktion | Tastatur | Touch | Gamepad (Xbox-Belegung) |
+|---|---|---|---|
+| Laufen | Pfeiltasten oder A / D | Pfeilknöpfe | Linker Stick oder Steuerkreuz |
+| Springen, nach oben schwimmen | Leertaste, W oder Pfeil hoch | Knopf mit Pfeil nach oben | A oder B |
+| Feuerball werfen | F, X oder Umschalttaste | Knopf mit Flamme | X, Y oder RT |
+| Durch einen Steg fallen | Pfeil runter oder S | | Steuerkreuz runter |
+| Pause | P | Pause-Knopf | Menü |
+| Ton an oder aus | M | Lautsprecher-Knopf | |
+
+## Quellcode
+
+Der komplette Quellcode liegt in [`src/`](src):
+
+| Datei | Inhalt |
+|---|---|
+| `page.html` | Aufbau und Gestaltung der Seite |
+| `sim.js` | Spielregeln, Physik und alle Level |
+| `art.js` | Figuren, Texturen und Hintergründe |
+| `gfx.js` | Grafikstufen und WebGL-Effekte |
+| `main.js` | Spielablauf, Steuerung und Ton |
+
+Wenn du das Spiel verändern willst, bearbeite diese Dateien und baue `index.html` mit [Node.js](https://nodejs.org) neu:
+
+```sh
+node build.js
+```
+
+Danach kannst du `index.html` direkt im Browser öffnen. Die Level stehen als kurze Textzeilen in `sim.js`, der Kommentar darüber erklärt die Schreibweise.
+
+Diese Prüfungen brauchen keine weiteren Pakete:
+
+```sh
+node tests/level.js index.html 0 leicht   # sucht einen Weg durch Level 1 auf Leicht
+node tests/kammern.js index.html 0        # Schatzkammer von Level 1
+node tests/gegenstaende.js index.html     # Gegenstände fallen an erreichbare Stellen
+node tests/feuer.js index.html            # Feuerbälle gegen alle Gegner
+```
+
+`node tests/browser.js` klickt sich in einem echten Browser durch die Menüs und braucht dafür [Playwright](https://playwright.dev).
+
+## Lizenz
+
+Funkenfuchs steht unter der [MIT-Lizenz](LICENSE). Du darfst das Spiel kopieren, verändern, weitergeben und verkaufen, solange der Urheber- und Lizenzhinweis erhalten bleibt. Die Schriften Lilita One und Nunito werden von Google Fonts geladen und haben eine eigene Lizenz, die SIL Open Font License.

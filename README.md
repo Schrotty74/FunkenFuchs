@@ -1,1 +1,78 @@
-# FunkenFuchs
+<p align="center"><img src="docs/images/icon.svg" width="120" alt="Funkenfuchs icon: Fips the fox in front of the sun"></p>
+
+<h1 align="center">Funkenfuchs</h1>
+
+<p align="center"><b><a href="https://schrotty74.github.io/FunkenFuchs/">▶ Play in your browser: schrotty74.github.io/FunkenFuchs</a></b></p>
+
+<p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
+
+Funkenfuchs ("spark fox") is a side-scrolling platformer that runs in the browser. You play Fips, a small fox with a teal scarf, and bring the light back to ten worlds. Run, jump, throw fireballs, and drop into pipes to raid the treasure chambers below.
+
+It works on phones, tablets and computers, with nothing to install. The in-game text is in German.
+
+![Main menu with all ten levels](docs/images/menu.jpg)
+
+| Coral reef | Treasure chamber | Nox, the final boss |
+|---|---|---|
+| ![Fips on the sea floor among corals and jellyfish](docs/images/coral-reef.jpg) | ![Fips collecting diamonds underground](docs/images/treasure-chamber.jpg) | ![Fips throwing fireballs at Nox in front of a ringed planet](docs/images/boss-nox.jpg) |
+
+## Top 10 features
+
+1. Ten levels, each with its own theme, from jungle and crystal cave to candy valley and space station
+2. Easy, medium and hard, which change hearts, lives, enemies and the time limit
+3. A pipe in every level that leads to a treasure chamber full of diamonds
+4. Fireballs that work on regular enemies and bosses
+5. Two boss fights: Magmor in level 5 and Nox in level 10
+6. Swimming in the coral reef, slippery ice on the peaks and low gravity in space
+7. Graphics settings from Low to Ultra, plus an automatic mode that steps down when the game stutters
+8. Glow and color effects on the graphics chip through WebGL 2
+9. Touch, keyboard and gamepad controls
+10. Characters, scenery, music and sound effects all generated in code
+
+[See the other features](docs/FEATURES.md)
+
+## Controls
+
+| Action | Keyboard | Touch | Gamepad (Xbox layout) |
+|---|---|---|---|
+| Move | Arrow keys or A / D | Arrow buttons | Left stick or D-pad |
+| Jump, swim up | Space, W or Up | Up arrow button | A or B |
+| Throw a fireball | F, X or Shift | Flame button | X, Y or RT |
+| Drop through a ledge | Down or S | | D-pad down |
+| Pause | P | Pause button | Menu |
+| Sound on or off | M | Speaker button | |
+
+## Source code
+
+The full source is in [`src/`](src):
+
+| File | Contents |
+|---|---|
+| `page.html` | Page structure and styles |
+| `sim.js` | Game rules, physics and all levels |
+| `art.js` | Characters, textures and backgrounds |
+| `gfx.js` | Graphics settings and WebGL effects |
+| `main.js` | Game loop, controls and sound |
+
+To change the game, edit these files and rebuild `index.html` with [Node.js](https://nodejs.org):
+
+```sh
+node build.js
+```
+
+You can then open `index.html` directly in a browser. The levels are short lines of text in `sim.js`, and the comment above them explains the notation.
+
+These checks need no extra packages:
+
+```sh
+node tests/level.js index.html 0 leicht   # finds a route through level 1 on easy
+node tests/kammern.js index.html 0        # treasure chamber of level 1
+node tests/gegenstaende.js index.html     # items fall where you can reach them
+node tests/feuer.js index.html            # fireballs against all enemies
+```
+
+`node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev).
+
+## License
+
+Funkenfuchs is released under the [MIT License](LICENSE). You can copy, change, share and sell it, as long as you keep the copyright and license notice. The Lilita One and Nunito fonts are loaded from Google Fonts and have their own license, the SIL Open Font License.
