@@ -11,10 +11,14 @@ const Sim = (() => {
      Ding = Zeichen, Abstand vom Abschnittsanfang, Höhe über dem Boden, xBreite, yHöhe, rWeg, + ab Mittel, * nur Schwer
      c Funken  a Funkenbogen  G Edelstein  B Kiste  Q Bonusblock  H Herz  W Flügel  S Stern
      P Steg  # Mauer  C Bröckelsteg  M/V Plattform waagrecht/senkrecht  J Feder  ^ Stacheln
+     Jedes Level endet mit einem Endgegner (boss). Mit mini hält er einen Treffer weniger aus, mit rain einen mehr.
+     moves sind seine Angriffe der Reihe nach, ohne Angabe jump und throw (mit rain: jump und rain):
+     jump Sprung mit Bodenwelle  dive Sturzflug  charge Ansturm  throw Würfe  rain Würfe und Regen  roll hüpfende Kugeln
+     fan Fächer  geyser Fontäne unter Fips  call ruft Läufer
      w Läufer  h Hüpfer  f Flieger  s Stachelpanzer  t Werfer  I Zapfen  L Feuerball  K Laterne  E Ziel  X Endgegner
-     R Rohr zur Schatzkammer (in der Kammer: Rohr zurück)  D Diamantenfeld xBreite yHöhe */
+     R Fuchsbau: Loch zur Schatzkammer, 2 breit (in der Kammer: Loch zurück)  D Diamantenfeld xBreite yHöhe */
   const LEVELS = [
-    { id: 'dschungel', fluid: 'water', map: [
+    { id: 'dschungel', fluid: 'water', mini: 1, boss: 'Dornax', moves: ['throw', 'call'], map: [
       '15/4 c7,0x4',
       '13/4 B3,3 Q4,3 B5,3 w8 Q9,3',
       '~3 a0,2',
@@ -38,8 +42,10 @@ const Sim = (() => {
       '~10 P1,0x2 P4,1x2 P7,0x2 c1,1x2 c4,2x2 c7,1x2',
       '14/4 #4,0x2y1 #6,0x2y2 #8,0x2y3 G9,5 w12 h11+ f6,5*',
       '~3 a0,2',
-      '18/4 S3,3 w6 w9 c5,0x6 w11+ E15'] },
-    { id: 'hoehle', fluid: 'acid', map: [
+      '14/4 S3,3 w6 w9 c5,0x6 w11+',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'hoehle', fluid: 'acid', mini: 1, boss: 'Kristok', moves: ['rain', 'jump'], map: [
       '14/4/3 c6,0x4',
       '12/4/4 w5 Q4,3 Q8,3 w10+',
       '~3/3 a0,1',
@@ -63,8 +69,10 @@ const Sim = (() => {
       '12/4/3 #3,0x1y2 w5 w7 #9,0x1y2 G6,4 h6* c5,0x3',
       '~4/3 a0,2',
       '9/6/2 s4 Q6,3 c2,0x2',
-      '18/4/3 I4,8 I7,8 t10 c4,0x5 E15'] },
-    { id: 'wueste', fluid: 'sand', map: [
+      '14/4/3 I4,8 I7,8 t10 c4,0x5',
+      '8/4/2 K1 H4,3 c2,0x4',
+      '26/4/2 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'wueste', fluid: 'sand', mini: 1, boss: 'Skarabos', moves: ['charge', 'roll'], map: [
       '14/4 c7,0x3',
       '12/4 #3,0x2y1 #5,0x2y2 w9 c5,2x2 Q9,3',
       '~4 a0,2',
@@ -88,8 +96,10 @@ const Sim = (() => {
       '~9 M0,-1x2r3 M7,-1x2r-1 c3,1x3',
       '10/5 #4,0x1y3 G6,0 h7 Q2,3 c5,0x1',
       '~4 a0,2 f2,2+',
-      '18/4 ^4x2 w8 s11+ c6,0x4 E15'] },
-    { id: 'eis', fluid: 'ice', ice: 1, map: [
+      '14/4 ^4x2 w8 s11+ c6,0x4',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'eis', fluid: 'ice', ice: 1, mini: 1, boss: 'Frostor', moves: ['roll', 'jump'], map: [
       '14/4 c6,0x4',
       '11/4 w6 Q4,3 Q5,3',
       '~3 a0,2',
@@ -114,7 +124,9 @@ const Sim = (() => {
       '~5 M0,-1x2r3 f2,3*',
       '9/4 w4 h6 Q3,3 S4,3 c5,0x3',
       '~4 a0,2',
-      '18/5 w5 s8 w11+ c5,0x5 E15'] },
+      '14/5 w5 s8 w11+ c5,0x5',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
     { id: 'vulkan', fluid: 'lava', boss: 'Magmor', map: [
       '13/4 c6,0x3',
       '~3 a0,3 L1',
@@ -138,7 +150,7 @@ const Sim = (() => {
       '~10 C1,0x2 C4,1x2 C7,0x2 L3 L6+ c1,1x2 c4,2x2 c7,1x2',
       '10/5 K1 H4,3 H6,3 c4,0x3',
       '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
-    { id: 'riff', fluid: 'ink', swim: 1, map: [
+    { id: 'riff', fluid: 'ink', swim: 1, mini: 1, boss: 'Tentako', moves: ['geyser', 'fan'], map: [
       '14/4 c6,1x4',
       '12/4/2 f6,3 w8 c3,4x4',
       '~5/2 a0,2 f2,5+',
@@ -158,8 +170,10 @@ const Sim = (() => {
       '9/4/6 ^1x7 c1,3x7 G4,1 f5,4*',
       '10/6/2 S4,3 w6 w8 f5,5',
       '~4/2 a0,3',
-      '18/4 t8 c3,2x8 s11+ E15'] },
-    { id: 'wolken', fluid: 'sky', map: [
+      '14/4 t8 c3,2x8 s11+',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'wolken', fluid: 'sky', mini: 1, boss: 'Nimbor', moves: ['dive', 'rain'], map: [
       '14/4 c7,0x4',
       '~3 a0,2',
       '10/5 w5 Q3,3 Q6,3',
@@ -181,8 +195,10 @@ const Sim = (() => {
       '~9 M0,-1x2r3 M7,-1x2r-1',
       '10/4 J3 P5,5x3 G6,7 c5,6x3 w7',
       '~4 a0,2',
-      '18/5 S3,3 w6 w8 t11+ c5,0x5 E15'] },
-    { id: 'zucker', fluid: 'syrup', map: [
+      '14/5 S3,3 w6 w8 t11+ c5,0x5',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'zucker', fluid: 'syrup', mini: 1, boss: 'Karamello', moves: ['jump', 'roll'], map: [
       '14/4 c6,0x5',
       '12/4 B3,3 Q4,3 H5,3 w8',
       '~4 a0,3',
@@ -204,8 +220,10 @@ const Sim = (() => {
       '~4 a0,2',
       '10/4 J4 P5,5x4 G7,7 t8 ^6x1+',
       '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2 f6,3*',
-      '18/4 h6 w8 w11+ c5,0x6 E15'] },
-    { id: 'spuk', fluid: 'swamp', map: [
+      '14/4 h6 w8 w11+ c5,0x6',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'spuk', fluid: 'swamp', mini: 1, boss: 'Pumpor', moves: ['call', 'fan'], map: [
       '13/4 c6,0x4',
       '11/4 w6 f8,2 Q4,3',
       '~3 a0,2',
@@ -226,8 +244,10 @@ const Sim = (() => {
       '10/8 t7 h4',
       '11/4 P2,2x3 P6,4x3 c6,5x3 G7,7 w8',
       '~4 a0,2 f2,3*',
-      '18/4 S3,3 w6 h9 f8,3 s12+ c5,0x5 E15'] },
-    { id: 'stern', fluid: 'plasma', low: 1, boss: 'Nox', map: [
+      '14/4 S3,3 w6 h9 f8,3 s12+ c5,0x5',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'stern', fluid: 'plasma', low: 1, rain: 1, boss: 'Nox', map: [
       '14/4 c6,0x4',
       '~4 a0,3',
       '10/5 w5 Q3,3 H6,3',
@@ -249,9 +269,262 @@ const Sim = (() => {
       '9/4/4 I3,7 I6,7 c2,0x5 G7,4',
       '~9 M0,-1x3r6 c3,3x4 f5,5*',
       '10/5 K1 H4,3 H6,3 c4,0x3',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'garten', fluid: 'water', mini: 1, boss: 'Oniro', moves: ['charge', 'jump'], map: [
+      '14/4 c6,0x5',
+      '~3 a0,2',
+      '11/5 w5 Q3,3 B4,3 Q5,3 c7,0x3',
+      '~4 a0,2',
+      '9/6 J2 P4,5x4 c4,6x4 h6',
+      '12/4 #3,0x2y1 #5,0x2y2 #7,0x2y1 G5,5 w10',
+      '~8 P1,0x2 P5,1x2 c1,1x2 c5,2x2 f3,4+',
+      '10/5 H4,3 w6 s8+',
+      '8/4 R3',
+      '~9 M0,-1x3r6 c3,2x4',
+      '12/6 K1 t9 c4,0x3 f6,3*',
+      '~4 a0,2',
+      '6/7 c1,0x4 h4+',
+      '~9 C1,0x2 C4,0x2 C7,-1x1 c1,1x2 c4,1x2',
+      '12/4 P2,2x3 P6,4x3 c2,3x3 G7,6 w5 w9+',
+      '~4 a0,2',
+      '11/5 W3,3 B4,3 h7 c6,0x3',
+      '~7 V2,-1x3r3 c2,3x3',
+      '9/7 s4 f6,3 c2,0x2',
+      '10/5 ^3x3 P3,2x3 c3,3x3 w8',
+      '~4 a0,2 f2,3+',
+      '11/4 J3 P5,5x4 G8,7 c5,6x3 t9',
+      '~3 a0,2',
+      '14/5 S3,3 w6 w8 h11+ c5,0x6',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'herbst', fluid: 'water', mini: 1, boss: 'Borkan', moves: ['geyser', 'throw'], map: [
+      '14/4 c7,0x4',
+      '12/4 w6 Q4,3 Q5,3 s9+',
+      '~4 a0,2',
+      '8/6 c2,0x4 h5',
+      '~6 C1,0x3 C4,0x2 c1,1x4',
+      '11/5 B3,3 H4,3 B5,3 w8 f7,3+',
+      '10/7 P3,2x4 c3,3x4 G5,4 w6',
+      '~4 a0,2',
+      '8/5 R3',
+      '~10 M0,-1x3r3 M6,-1x2r2 c4,2x4',
+      '12/4 K1 t9 ^5x2 c5,3x2',
+      '~3 a0,2',
+      '9/6 s5 c2,0x3 w7*',
+      '~8 P1,0x2 V4,-1x2r3 c1,1x2 c4,3x2',
+      '12/7 W3,3 w6 h9 c5,0x4',
+      '~4 a0,2 f2,3+',
+      '12/4 J2 P4,5x4 G6,8 c4,6x4 w7 w10+',
+      '~11 C1,0x2 P4,1x2 C7,2x2 P9,1x1 c1,1x2 c4,2x2 c7,3x2',
+      '10/6 f3,3 f7,3+ s5 c2,0x3',
+      '~4 a0,2',
+      '13/4 #3,0x2y2 #8,0x2y2 w6 G5,0 c3,3x2 c8,3x2 t11*',
+      '~5 V1,-1x3r3 c1,3x3',
+      '14/6 S4,3 w6 s9 w11+ c5,0x5',
+      '8/6 K1 H4,3 c2,0x4',
+      '26/6 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'pilz', fluid: 'acid', mini: 1, boss: 'Fungor', moves: ['jump', 'fan'], map: [
+      '13/4 c6,0x4',
+      '10/4 J4 P6,5x3 c6,6x3 w7',
+      '~4 a0,3',
+      '9/6 h3 h6+ c2,0x3',
+      '~7 P2,1x3 c2,2x3 f5,4+',
+      '12/4 Q3,3 Q4,3 w7 t10',
+      '10/6 J2 P4,5x4 G6,7 c4,6x3 w6',
+      '~4 a0,2',
+      '8/4 R3',
+      '~9 M0,-1x3r6 c3,2x4',
+      '12/5 K1 H4,3 h7 w9+ c5,0x3',
+      '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2',
+      '10/7 J5 P2,5x3 P6,5x3 G3,7 c6,6x3 s7',
+      '~4 a0,2 f2,3+',
+      '9/4/4 I3,7 I6,7 c2,0x5',
+      '12/5 t9 h6 W3,3 c5,0x3',
+      '~10 V1,-1x2r3 V6,-1x2r3 c4,3x2',
+      '8/8 h4 c2,0x3',
+      '~4 a0,2',
+      '12/4 ^4x3 J2 P5,5x4 G7,7 w9',
+      '~7 C1,0x2 C4,0x2 c1,1x2 c4,1x2 f3,4*',
+      '14/4 S3,3 h6 h9 w12+ c5,0x5',
+      '8/4 K1 H4,3 c2,0x4',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'uhrwerk', fluid: 'sand', mini: 1, boss: 'Tikkor', moves: ['throw', 'charge'], map: [
+      '14/4 c6,0x5',
+      '~9 M0,-1x3r6 c3,2x4',
+      '11/5 w5 Q3,3 B4,3 Q5,3 w8+',
+      '~8 V1,-1x2r3 V5,1x2r3 c3,3x2',
+      '10/7 t7 c2,0x4',
+      '12/4 #3,0x1y2 w6 #9,0x1y2 G6,5 P5,3x3',
+      '~5 M0,-1x2r3 c1,2x3',
+      '11/6 H4,3 s6 h8+',
+      '8/4 R3',
+      '~11 M0,-1x3r3 M6,-1x3r2 c4,2x4 f5,4+',
+      '12/5 K1 t9 ^4x2 c4,3x2',
+      '~4 a0,2',
+      '8/7 w3 w5+ c2,0x3',
+      '~10 C1,0x2 V4,0x2r3 C8,1x1 c1,1x2',
+      '12/6 W3,3 P5,2x3 c5,3x3 G6,4 s8',
+      '~4 a0,2',
+      '13/4 J3 P5,5x3 P9,6x3 c5,6x3 G10,8 t11 w7',
+      '~9 M0,-1x2r3 M7,-1x2r-1 c3,1x3',
+      '10/6 ^2x2 ^6x2 c2,3x2 c6,3x2',
+      '~8 P1,0x2 V4,-1x2r3 c1,1x2 f6,4*',
+      '11/7 w4 h7 f8,3+ c3,0x4',
+      '~4 a0,2',
+      '14/5 S3,3 w6 t10 w8+ c5,0x5',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'pirat', fluid: 'water', boss: 'Krall', map: [
+      '14/4 c6,0x4',
+      '~4 a0,2',
+      '10/5 w5 Q3,3 Q4,3 w7+',
+      '~9 M0,-1x3r6 c3,2x4',
+      '11/4 P3,2x3 P7,4x3 c3,3x3 G8,6 w5 t9',
+      '~4 a0,2',
+      '9/6 s5 c2,0x3',
+      '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2 f6,4+',
+      '11/5 H4,3 w6 h8+',
+      '8/4 R3',
+      '~10 M0,-1x3r3 M6,-1x2r2 a4,2',
+      '12/5 K1 B4,3 W5,3 B6,3 t9',
+      '~4 a0,2 f2,3*',
+      '12/4 #3,0x2y1 #5,0x2y2 #7,0x2y3 G8,5 w10',
+      '~7 P1,0x2 P4,1x2 c1,1x2 c4,2x2',
+      '9/7 f3,3 s5 f7,3+ c2,0x3',
+      '~5 V1,-1x3r3 c1,3x3',
+      '11/4 J2 P4,5x4 c4,6x4 G6,8 ^7x2',
+      '~4 a0,2',
+      '10/6 S3,3 w5 w7 h8+ c3,0x4',
+      '~9 C1,0x2 C4,1x2 C7,0x1 c1,1x2 c4,2x2',
+      '10/5 K1 H4,3 H6,3 c4,0x3',
+      '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'neon', fluid: 'plasma', mini: 1, boss: 'Voltaro', moves: ['dive', 'fan'], map: [
+      '14/4 c6,0x4',
+      '~4 a0,2',
+      '9/6 w5 c2,0x3',
+      '~4 a0,2',
+      '9/8 Q3,3 Q4,3 t6 f7,3+',
+      '~7 P1,0x2 C4,-1x2 c1,1x2 c4,0x2',
+      '12/5 ^3x2 ^7x2 P3,2x2 c3,3x2 c7,3x2 G4,5 w10',
+      '~5 C1,0x3 c1,1x3',
+      '11/6 H4,3 s6 w8+',
+      '8/4 R3',
+      '~9 M0,-1x3r6 c3,2x4 f5,4*',
+      '12/5 K1 t9 B4,3 B5,3 c4,4x2',
+      '~8 V1,-1x2r4 V5,1x2r3 c3,3x2',
+      '10/8 w4 h6 c2,0x4',
+      '~4 a0,2 f2,3+',
+      '12/6 J2 P4,5x4 G6,7 c4,6x3 t9',
+      '~10 C1,0x2 C4,1x2 C7,0x2 c1,1x2 c4,2x2 c7,1x2',
+      '11/5 W3,3 s6 f7,3 c5,0x3',
+      '~4 a0,2',
+      '9/6 h4 w6+ c2,0x3',
+      '~9 M0,-1x2r3 M7,-1x2r-1 c3,1x3',
+      '11/4 #3,0x1y2 #7,0x1y2 G5,0 P4,3x3 c4,4x3 w9',
+      '~4 a0,2 f2,3*',
+      '14/5 S3,3 w6 s9 t12+ c5,0x5',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'buecher', fluid: 'ink', mini: 1, boss: 'Grimoor', moves: ['fan', 'rain'], map: [
+      '14/4/2 c6,0x4',
+      '12/4/2 #3,0x2y1 #5,0x2y2 w9 Q9,3',
+      '~4/2 a0,2',
+      '10/6/2 h5 c2,0x3 f7,3+',
+      '~6/2 C1,0x3 C4,0x1 c1,1x3',
+      '12/4/2 P2,2x3 P6,4x3 c2,3x3 c6,5x3 G7,6 w8',
+      '~4/2 a0,2',
+      '9/5/3 t6 H3,3 c4,0x2',
+      '8/4/2 R3',
+      '~9/2 M0,-1x3r6 c3,2x4',
+      '12/5/2 K1 w7 w9+ B4,3 W5,3 B6,3',
+      '10/7/2 s5 c2,0x3 f7,3',
+      '~4/2 a0,2',
+      '13/4/2 #3,0x2y2 #8,0x2y3 G8,4 w6 t11 c3,3x2',
+      '~8/2 V1,-1x2r3 V5,1x2r2 c3,3x2',
+      '10/7/3 I4,6 I7,6 c2,0x5 h8+',
+      '~4/2 a0,2 f2,3+',
+      '11/5/2 J2 P4,5x4 c4,6x3 G6,7 s8',
+      '~10/2 P1,0x2 C4,1x2 P7,0x2 c1,1x2 c4,2x2 c7,1x2',
+      '9/6/2 w3 w6 f5,4* c2,0x3',
+      '~4/2 a0,2',
+      '14/4/2 S3,3 h6 w8 t11+ c5,0x5',
+      '8/4/2 K1 H4,3 c2,0x4',
+      '26/4/2 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'spielzeug', fluid: 'syrup', mini: 1, boss: 'Boxo', moves: ['roll', 'call', 'jump'], map: [
+      '14/4 c6,0x5',
+      '13/4 #3,0x2y1 #5,0x2y2 #7,0x2y1 c5,2x2 w10',
+      '~4 a0,2',
+      '10/5 B3,3 Q4,3 B5,3 Q6,3 w7',
+      '~9 M0,-1x3r6 c3,2x4',
+      '9/6 J2 P4,5x4 G6,7 c4,6x3 h6',
+      '12/4 #3,0x1y3 w5 w7 #9,0x1y3 J2 J8 c4,0x4',
+      '~4 a0,2',
+      '10/6 H4,3 s6 w8+',
+      '8/4 R3',
+      '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2',
+      '12/5 K1 t9 B4,3 B5,3 B6,3 G5,4',
+      '~5 V1,-1x3r3 c1,4x3',
+      '9/8 h3 h6 c2,0x4',
+      '~11 P1,0x2 C4,0x2 P7,1x2 C9,0x1 c1,1x2 c4,1x2 c7,2x2',
+      '12/4 W3,3 s6 f8,2 w10+ c5,0x3',
+      '~4 a0,2 f2,3+',
+      '10/6 ^3x4 P3,2x4 c3,3x4 G4,4',
+      '~8 M0,-1x2r3 M6,-1x2r-1 c3,1x3',
+      '12/4 J3 P5,5x4 c5,6x4 t9 w7+',
+      '~4 a0,2',
+      '14/5 S3,3 w6 w8 h11+ c5,0x6',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'sturm', fluid: 'sky', mini: 1, boss: 'Tempestor', moves: ['geyser', 'dive'], map: [
+      '13/4 c6,0x4',
+      '~4 a0,2',
+      '9/6 w5 c2,0x3 f6,3',
+      '~8 C1,0x2 C4,1x2 c1,1x2 c4,2x2',
+      '9/8 t6 Q3,3 H4,3',
+      '~4 a0,2 f2,3+',
+      '11/5 ^3x2 ^7x2 c3,3x2 c7,3x2 G5,4',
+      '~9 M0,-1x3r6 c3,2x4 f5,5*',
+      '8/5 R3',
+      '~10 C1,0x2 C4,1x2 C7,1x2 c1,1x2 c4,2x2 c7,2x2',
+      '12/6 K1 s6 w9 h10+ c4,0x3',
+      '~8 V1,-1x2r4 V5,1x2r3 c3,3x2',
+      '10/8 W3,3 f6,3 t7 c4,0x3',
+      '~4 a0,2',
+      '12/5 J2 P4,5x3 P8,6x3 c4,6x3 G9,8 w7',
+      '~10 M0,-1x3r3 M6,-1x2r2 a4,2 f5,4+',
+      '9/7 s4 h6 c2,0x3',
+      '~9 C1,0x2 P4,1x2 C7,0x1 c1,1x2 c4,2x2',
+      '12/4 #3,0x2y2 #8,0x2y3 G8,4 w6 t11+ c3,3x2',
+      '~4 a0,2',
+      '9/6 S3,3 w5 w7+ f7,3* c2,0x3',
+      '~7 C1,0x2 C4,0x2 c1,1x2 c4,1x2',
+      '14/5 s6 w8 t11 h12+ c5,0x5',
+      '8/5 K1 H4,3 c2,0x4',
+      '26/5 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] },
+    { id: 'palast', fluid: 'lava', rain: 1, boss: 'Umbra', map: [
+      '14/4 c6,0x4',
+      '~4 a0,2 L1*',
+      '10/6 w5 Q3,3 H4,3 w7+',
+      '~8 P1,0x2 C4,1x2 c1,1x2 c4,2x2 L3',
+      '12/4 #3,0x2y1 #5,0x2y2 #7,0x2y3 G8,5 t11',
+      '~9 M0,-1x3r6 L4 c3,2x4',
+      '11/5 s5 h8 c2,0x3',
+      '8/4 R3',
+      '~7 C1,0x2 C4,0x2 L3+ c1,1x2 c4,1x2 f3,4*',
+      '12/5 K1 B4,3 W5,3 B6,3 t9 w7+',
+      '~12 V1,-1x2r3 P5,1x2 V9,-1x2r3 L3 L7+ c5,2x2',
+      '10/7 J2 P4,5x4 c4,6x4 G6,8 w6',
+      '~4 a0,2 f2,3+',
+      '12/4 ^2x3 ^7x3 #5,0x1y2 G5,5 c7,3x3 f9,3',
+      '~10 M0,-1x3r3 M6,-1x2r2 L4+ a4,2',
+      '11/6 s4 t8 S3,3 c5,0x2 h6+',
+      '~4 a0,2 L1+',
+      '9/7 w4 w6 f7,3* c2,0x3',
+      '~10 C1,0x2 C4,1x2 C7,0x2 L3 L6* c1,1x2 c4,2x2 c7,1x2',
+      '10/5 K1 H4,3 H6,3 c4,0x3',
       '26/4 #0,0x1y1 X15 P6,2x3 P16,2x3 E23'] }
   ];
-  /* Schatzkammern unter der Erde: Eingang links aus der Decke, Rohr zurück ganz rechts */
+  /* Schatzkammern unter der Erde: Eingang links aus der Decke, Loch zurück ganz rechts */
   const ROOMS = [
     ['2/16', '6/3/3', '22/3/3 D0,0x8y3 P9,2x4 D9,3x4y3 D9,0x4y2 D14,0x8y3', '8/3/3 R4', '2/16'],
     ['2/16', '6/3/3', '5/4/3 D0,0x5y3', '5/6/3 D0,0x5y3', '4/7/3 D0,0x4y2', '5/6/3 D0,0x5y3', '5/4/3 D0,0x5y3', '7/3/3 R3', '2/16'],
@@ -266,7 +539,7 @@ const Sim = (() => {
     const L = LEVELS[li], D = DIFF[diff], segs = L.map.map(s => s.split(' '));
     const wide = q => q.reduce((n, s) => n + parseInt(s[0].replace('~', '')), 0);
     const main = wide(segs), room = ROOMS[li % ROOMS.length].map(s => s.split(' ')), rx = Math.ceil(main / 12) * 12 + 24, rw = wide(room), w = rx + rw + 12;
-    const W = { li, diff, w, main, rx, rw, room: false, pipes: [], dia: 0, g: new Uint8Array(w * H), q: {}, es: [], ps: [], cs: [], gems: [], cps: [], js: [], ex: null, shots: [], fires: [], items: [], bumps: [],
+    const W = { li, diff, w, main, rx, rw, room: false, dens: [], dia: 0, g: new Uint8Array(w * H), q: {}, es: [], ps: [], cs: [], gems: [], cps: [], js: [], ex: null, shots: [], fires: [], items: [], bumps: [],
       t: 0, time: 0, coins: 0, lives: D.lives, score: 0, win: 0, over: 0, bossDead: false, hasBoss: false, ev: [], p: null, cp: null, ice: !!L.ice, combo: 0 };
     const set = (x, y, v) => { if (x >= 0 && x < w && y >= 0 && y < H) W.g[y * w + x] = v; };
     for (let x = main; x < w; x++) for (let y = 0; y < H; y++) set(x, y, 1);
@@ -286,7 +559,7 @@ const Sim = (() => {
         if (c === 'c') for (let i = 0; i < nx; i++) W.cs.push({ x: X + i * T + 24, y: Y + 24, g: 0 });
         else if (c === 'a') for (let i = 0; i < len + 1; i++) { const u = i / len * 2 - 1; W.cs.push({ x: X + i * T, y: Y + 24 + 40 * u * u, g: 0 }); }
         else if (c === 'D') { for (let i = 0; i < nx; i++) for (let k = 0; k < ny; k++) W.cs.push({ x: X + i * T + 24, y: Y - k * T + 24, g: 0, b: 1 + (i + k * 2) % 4 }); }
-        else if (c === 'R') { const n = m[5] ? ny : 2; for (let i = 0; i < 2; i++) for (let k = 0; k < n; k++) set(x + i, y - k, 10); W.pipes.push({ x: X, y: (y - n + 1) * T, h: n * T, used: 0, back: sx >= rx }); }
+        else if (c === 'R') { for (let i = 0; i < 2; i++) set(x + i, y, 10); /* 10: begehbar, hält nur Pflanzen fern */ W.dens.push({ x: X, y: Y + T, used: 0, back: sx >= rx }); }
         else if (c === 'G') W.gems.push({ x: X + 24, y: Y + 24, g: 0 });
         else if (c === 'B') for (let i = 0; i < nx; i++) set(x + i, y, 2);
         else if ('QHWS'.includes(c)) { set(x, y, 3); W.q[y * w + x] = c; }
@@ -299,7 +572,7 @@ const Sim = (() => {
         else if (c === 'E') W.ex = { x: X, y: Y };
         else if (c === 'I') W.es.push({ id: id++, t: 'I', x: X + 14, y: Y, w: 20, h: 44, vx: 0, vy: 0, st: 0, c: 0 });
         else if (c === 'L') W.es.push({ id: id++, t: 'L', x: X + 8, y: H * T, w: 32, h: 32, vx: 0, vy: 0, c: (x * 37) % 100 });
-        else if (c === 'X') { W.hasBoss = true; W.es.push({ id: id++, t: 'X', x: X, y: (H - h) * T - 104, w: 108, h: 104, vx: 0, vy: 0, dir: -1, hp: D.boss + (L.low ? 1 : 0), max: D.boss + (L.low ? 1 : 0), nox: !!L.low, st: 'wait', c: 0, inv: 0, lo: (sx + 3) * T, hi: (sx + 22) * T, n: 0 }); }
+        else if (c === 'X') { W.hasBoss = true; W.es.push({ id: id++, t: 'X', x: X, y: (H - h) * T - 104, w: 108, h: 104, vx: 0, vy: 0, dir: -1, hp: D.boss + (L.rain || 0) - (L.mini || 0), max: D.boss + (L.rain || 0) - (L.mini || 0), nox: !!L.rain, moves: L.moves || ['jump', L.rain ? 'rain' : 'throw'], gy: (H - h) * T - 104, look: L.id, st: 'wait', c: 0, inv: 0, lo: (sx + 3) * T, hi: (sx + 22) * T, n: 0 }); }
         else if (SIZE[c]) { const [ew, eh] = SIZE[c]; W.es.push({ id: id++, t: c, x: X + 24 - ew / 2, y: Y + T - eh, w: ew, h: eh, vx: 0, vy: 0, dir: -1, c: (x * 13) % 60, by: Y, on: false }); }
         else throw Error('Unbekannt: ' + op);
       }
@@ -313,11 +586,11 @@ const Sim = (() => {
 
   function respawn(W) {
     const N = make(W.li, W.diff);
-    for (const k of ['g', 'q', 'cs', 'gems', 'cps', 'coins', 'lives', 'score', 'time', 'cp', 'dia', 'pipes']) N[k] = W[k];
+    for (const k of ['g', 'q', 'cs', 'gems', 'cps', 'coins', 'lives', 'score', 'time', 'cp', 'dia', 'dens']) N[k] = W[k];
     N.p = hero(N); return N;
   }
   const at = (W, x, y) => x < 0 || x >= W.w ? 1 : y < 0 ? (x >= W.main ? 1 : 0) : y >= H ? 0 : W.g[y * W.w + x];
-  const solid = v => v === 1 || v === 2 || v === 3 || v === 4 || v === 9 || v === 10;
+  const solid = v => v === 1 || v === 2 || v === 3 || v === 4 || v === 9;
   const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
   function moveX(W, e) {
@@ -351,23 +624,23 @@ const Sim = (() => {
   function die(W) { const p = W.p; if (p.dead) return; p.hp = 0; p.dead = 1; p.vy = -12; p.vx = 0; W.lives--; ev(W, 'die', p.x, p.y); }
   function kill(W, e, how) { e.dead = 1; e.how = how; W.combo++; const s = 100 * Math.min(8, W.combo); W.score += s; ev(W, 'kill', e.x + e.w / 2, e.y + e.h / 2, s); }
 
-  /* Rohrfahrt: hinein, aus der Decke der Kammer fallen, wieder heraus */
-  function pipe(W) {
-    const p = W.p, q = p.pipe, go = k => { p.pipe = { k, c: 0 }; p.vx = p.vy = 0; }; q.c++;
+  /* Durch den Fuchsbau: hinein, aus der Decke der Kammer fallen, wieder heraus */
+  function crawl(W) {
+    const p = W.p, q = p.den, go = k => { p.den = { k, c: 0 }; p.vx = p.vy = 0; }; q.c++;
     if (q.k === 'in') {
       p.x += (q.x - p.x) * .25; p.y += 1.6; if (q.c < 42) return;
-      if (q.back) { const P = W.pipes[0]; W.room = false; p.x = P.x + 34; p.y = P.y + 24; go('out'); }
-      else { W.pipes[0].used = 1; W.room = true; p.x = (W.rx + 4) * T + 34; p.y = 3 * T + 6; p.face = 1; go('drop'); }
+      if (q.back) { const P = W.dens[0]; W.room = false; p.x = P.x + 34; p.y = P.y + 24; go('out'); }
+      else { W.dens[0].used = 1; W.room = true; p.x = (W.rx + 4) * T + 34; p.y = 3 * T - 44; p.face = 1; go('drop'); }
       ev(W, 'room', p.x, p.y, W.room);
-    } else if (q.k === 'drop') { p.y += 2; if (q.c >= 38) { p.pipe = null; p.on = false; } }
-    else { p.y -= 66 / 36; if (q.c >= 36) { p.pipe = null; p.vy = -6; p.vx = 4; p.face = 1; p.inv = 70; p.on = false; p.jumpT = 0; } }
+    } else if (q.k === 'drop') { p.y += 2; if (q.c >= 38) { p.den = null; p.on = false; } }
+    else { p.y -= 66 / 36; if (q.c >= 36) { p.den = null; p.vy = -6; p.vx = 4; p.face = 1; p.inv = 70; p.on = false; p.jumpT = 0; } }
   }
 
   function step(W, I) {
     const D = DIFF[W.diff], p = W.p; W.t++;
     if (p.dead) { p.dead++; p.vy += .5; p.y += p.vy; if (p.dead > 85) W.over = 1; return; }
     if (W.win) { W.win++; p.vx *= .85; p.vy = 0; return; }
-    if (p.pipe) return pipe(W);
+    if (p.den) return crawl(W);
     if (!W.room) W.time++;
     if (D.time && W.time >= D.time * 60) return die(W);
 
@@ -414,7 +687,7 @@ const Sim = (() => {
         if (f.k === 'C' && f.st === 0) { f.st = 1; f.ph = 0; ev(W, 'crack', f.x + f.w / 2, f.y); }
       }
     }
-    if (p.on && !p.ride) for (const P of W.pipes) if (!P.used && Math.abs(p.x + 14 - P.x - 48) < 27 && Math.abs(p.y + p.h - P.y) < 2) { p.pipe = { k: 'in', c: 0, x: P.x + 34, back: P.back }; p.vx = p.vy = 0; ev(W, 'pipe', P.x + 48, P.y); return; }
+    if (p.on && !p.ride) for (const P of W.dens) if (!P.used && Math.abs(p.x + 14 - P.x - 48) < 27 && Math.abs(p.y + p.h - P.y) < 2) { p.den = { k: 'in', c: 0, x: P.x + 34, back: P.back }; p.vx = p.vy = 0; ev(W, 'den', P.x + 48, P.y); return; }
     if (p.on && !was && fall > 6) ev(W, 'land', p.x + 14, p.y + p.h);
     if (p.on && !p.star) W.combo = 0;
     if (p.inv) p.inv--; if (p.star) p.star--;
@@ -457,7 +730,9 @@ const Sim = (() => {
 
     for (const e of W.es) if (!e.dead && Math.abs(e.x - p.x) < 950) foe(W, e, D);
     for (const s of W.shots) {
+      if (s.wait) { s.wait--; continue; }
       s.vy += s.gr || 0; s.x += s.vx; s.y += s.vy; if (++s.c > 260) s.dead = 1;
+      if (s.bo && s.vy > 0) { const r = Math.floor((s.y + s.h) / T); if (solid(at(W, Math.floor((s.x + s.w / 2) / T), r))) { s.y = r * T - s.h; s.vy = -s.bo; } }
       if (solid(at(W, Math.floor((s.x + s.w / 2) / T), Math.floor((s.y + s.h / 2) / T)))) { s.dead = 1; ev(W, 'puff', s.x + s.w / 2, s.y + s.h / 2); }
       if (!s.dead && hit(s, p)) { hurt(W, 1, s.x); if (p.star) s.dead = 1; }
     }
@@ -544,15 +819,28 @@ const Sim = (() => {
     if (e.hp <= 0) { e.dead = 1; W.bossDead = true; W.score += 5000; W.shots = []; ev(W, 'bossdie', mid, e.y + 50); }
   }
 
+  /* Angriffe im Stehen, k zählt die Schüsse ab 1 */
+  const CAST = {
+    roll: (W, e, D, k) => W.shots.push({ x: e.x + 41, y: e.y + 60, w: 26, h: 26, vx: e.dir * (2 + k * .9) * D.spd, vy: 0, gr: .3, bo: 6.5, c: 0, big: 1 }),
+    fan: (W, e, D, k) => { if (k % 2) for (const a of [-.62, -.3, .03]) W.shots.push({ x: e.x + 45, y: e.y + 44, w: 18, h: 18, vx: e.dir * Math.cos(a) * 3.6 * D.spd, vy: Math.sin(a) * 3.6 * D.spd, c: 0 }); },
+    geyser: (W, e, D) => { const x = Math.max(e.lo - 90, Math.min(e.hi, W.p.x + 1)); W.shots.push({ x, y: e.gy + 78, w: 26, h: 26, vx: 0, vy: -10, gr: .3, wait: Math.round(46 / D.spd), c: 0, big: 1 }); },
+    call: (W, e, D, k) => { if (k > 1 && k !== 3 || W.es.filter(o => o.boss && !o.dead).length > 1) return; const [w, h] = SIZE.w; W.es.push({ id: 9000 + W.t, t: 'w', boss: 1, x: e.x + 54 - w / 2, y: e.y + e.h - h, w, h, vx: 0, vy: -6, dir: e.dir, c: 0, by: e.y, on: false }); }
+  };
+  const skyY = (W, e) => { let r = Math.max(0, Math.floor((e.gy - 330) / T)); while (solid(at(W, Math.floor(e.x / T), r))) r++; return Math.max(e.gy - 330, r * T); };
   function boss(W, e, D) {
     const p = W.p, go = (s) => { e.st = s; e.c = 0; }, mid = e.x + e.w / 2;
     if (e.inv) e.inv--; if (e.sting) e.sting--;
     if (e.st === 'wait') { if (p.x > e.lo + 60) { go('walk'); ev(W, 'roar', mid, e.y); } return; }
-    if (e.st !== 'jump') e.dir = p.x + 14 > mid ? 1 : -1;
+    if (e.st !== 'jump' && e.st !== 'charge') e.dir = p.x + 14 > mid ? 1 : -1;
     e.vy = Math.min(14, e.vy + .5);
-    if (e.st === 'walk') { e.vx = e.dir * 1.3 * D.spd; if (e.c > 90) { e.n++; if (e.n % 2) { go('jump'); e.vy = -14; e.vx = Math.max(-6, Math.min(6, (p.x - mid) / 56)); } else go('throw'); } }
-    else if (e.st === 'throw') { e.vx = 0; const gap = Math.round(26 / D.spd), k = e.c / gap; if (Number.isInteger(k) && k <= 2 + D.tier) { if (e.nox && k > 1) W.shots.push({ x: p.x + (k - 2) * 110 - 10, y: e.y - 330, w: 26, h: 26, vx: 0, vy: 3.2 * D.spd, c: 0, big: 1 }); else W.shots.push({ x: mid - 13, y: e.y + 10, w: 26, h: 26, vx: e.dir * (2 + k * 1.5), vy: -9, gr: .28, c: 0, big: 1 }); ev(W, 'shot', mid, e.y); } if (e.c > gap * (3 + D.tier)) go('tired'); }
+    if (e.st === 'walk') { e.vx = e.dir * 1.3 * D.spd; if (e.c > 90) { const m = e.m = e.moves[e.n++ % e.moves.length]; go(m === 'jump' || m === 'dive' ? m : m === 'charge' ? 'aim' : 'throw'); if (m === 'jump') { e.vy = -14; e.vx = Math.max(-6, Math.min(6, (p.x - mid) / 56)); } } }
+    else if (e.st === 'throw') { e.vx = 0; const gap = Math.round(26 / D.spd), k = e.c / gap; if (Number.isInteger(k) && k <= 2 + D.tier) { if (CAST[e.m]) CAST[e.m](W, e, D, k); else if (e.m === 'rain' && k > 1) W.shots.push({ x: p.x + (k - 2) * 110 - 10, y: skyY(W, e), w: 26, h: 26, vx: 0, vy: 3.2 * D.spd, c: 0, big: 1 }); else W.shots.push({ x: mid - 13, y: e.y + 10, w: 26, h: 26, vx: e.dir * (2 + k * 1.5), vy: -9, gr: .28, c: 0, big: 1 }); ev(W, 'shot', mid, e.y); } if (e.c > gap * (3 + D.tier)) go('tired'); }
     else if (e.st === 'tired') { e.vx = 0; if (e.c > 150 / D.spd) go('walk'); }
+    else if (e.st === 'aim') { e.vx = 0; if (e.c > 40 / D.spd) go('charge'); }
+    else if (e.st === 'charge') { e.vx = e.dir * 6.5 * D.spd; if (e.dir < 0 ? e.x <= e.lo : e.x >= e.hi - e.w) { e.vx = 0; go('tired'); ev(W, 'slam', mid, e.y + e.h); } }
+    else if (e.st === 'dive') { /* aufsteigen, Fips folgen, kurz stehen, fallen */
+      if (e.c < 80) { e.vy = e.y > e.gy - 240 ? -5 : 0; e.vx = Math.max(-4, Math.min(4, (p.x + 14 - mid) / 14)) * D.spd; } else { e.vx = 0; e.vy = e.c < 96 ? 0 : 14; if (e.on && e.c > 98) { go('tired'); ev(W, 'slam', mid, e.y + e.h); } }
+    }
     moveX(W, e); e.x = Math.max(e.lo, Math.min(e.hi - e.w, e.x)); moveY(W, e, true);
     if (e.st === 'jump' && e.on && e.c > 5) { e.vx = 0; go('tired'); for (const s of [-1, 1]) W.shots.push({ x: mid + s * 50 - 14, y: e.y + e.h - 30, w: 28, h: 28, vx: s * 4 * D.spd, vy: 0, c: 0, wave: 1 }); ev(W, 'slam', mid, e.y + e.h); }
     if (hit({ x: e.x + 10, y: e.y + 6, w: e.w - 20, h: e.h - 6 }, p) && !p.dead) {

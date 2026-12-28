@@ -7,7 +7,7 @@ const at = f => path.join(__dirname, f), read = f => fs.readFileSync(at(f), 'utf
 const data = (f, type) => `data:${type};base64,` + fs.readFileSync(at(f)).toString('base64');
 const swap = (s, a, b) => { if (!s.includes(a)) throw Error('Nicht gefunden / not found: ' + a); return s.replace(a, () => b); };
 const icon = 'data:image/svg+xml,' + encodeURIComponent(read('docs/images/icon.svg').replace(/>\s+</g, '><').trim());
-const scripts = ['lang', 'sim', 'art', 'gfx', 'main'].map(n => `<script id="${n}">\n${read(`src/${n}.js`)}</script>\n`).join('');
+const scripts = ['lang', 'sim', 'art', 'welten', 'bosse', 'gfx', 'demo', 'bench', 'main'].map(n => `<script id="${n}">\n${read(`src/${n}.js`)}</script>\n`).join('');
 const html = swap(read('src/page.html'), '{{ICON}}', icon) + scripts.trimEnd() + '</body></html>\n';
 
 if (process.argv[2] === 'offline') {

@@ -6,30 +6,34 @@
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
-Funkenfuchs ("spark fox") is a side-scrolling platformer that runs in the browser. You play Fips, a small fox with a teal scarf, and bring the light back to ten worlds. Run, jump, throw fireballs, and drop into pipes to raid the treasure chambers below.
+Funkenfuchs ("spark fox") is a side-scrolling platformer that runs in the browser. You play Fips, a small fox with a teal scarf, and bring the light back to twenty worlds. Run, jump, throw fireballs, and drop into burrows to raid the treasure chambers below.
 
 It works on phones, tablets and computers, with nothing to install. The game starts in English, and you can switch to German in the menu or while paused.
 
-![Main menu with all ten levels](docs/images/en/menu.jpg)
+![Main menu with the level cards](docs/images/en/menu.jpg)
 
-| Coral reef | Treasure chamber | Nox, the final boss |
+| Coral reef | Treasure chamber | Nox, the boss of level 10 |
 |---|---|---|
 | ![Fips on the sea floor among corals and jellyfish](docs/images/en/coral-reef.jpg) | ![Fips collecting diamonds underground](docs/images/en/treasure-chamber.jpg) | ![Fips throwing fireballs at Nox in front of a ringed planet](docs/images/en/boss-nox.jpg) |
 
+| Blossom Garden | Neon City | Umbra, the final boss |
+|---|---|---|
+| ![Fips between cherry trees and red gates](docs/images/en/blossom-garden.jpg) | ![Fips on a rooftop between neon signs](docs/images/en/neon-city.jpg) | ![Fips throwing fireballs at Umbra in front of a solar eclipse](docs/images/en/boss-umbra.jpg) |
+
 ## Top 10 features
 
-1. Ten levels, each with its own theme, from jungle and crystal cave to candy valley and space station
+1. Twenty levels, each with its own theme, from jungle and coral reef to pirate cove and neon city
 2. Easy, medium and hard, which change hearts, lives, enemies and the time limit
-3. A pipe in every level that leads to a treasure chamber full of diamonds
+3. A burrow in every level that leads to a treasure chamber full of diamonds
 4. Fireballs that work on regular enemies and bosses
-5. Two boss fights: Magmor in level 5 and Nox in level 10
+5. Twenty bosses, a different one at the end of every level
 6. Swimming in the coral reef, slippery ice on the peaks and low gravity in space
 7. Playable in English and German, in the browser or offline
-8. Graphics settings from Low to Ultra with an automatic mode, and glow and color effects on the graphics chip
-9. Touch, keyboard and gamepad controls
+8. Graphics settings from Low to Ultra with an automatic mode, a choice of 720p, 1080p or 4K, and a benchmark that recommends settings
+9. Touch, gamepad and keyboard controls, with keys you can change
 10. Characters, scenery, music and sound effects all generated in code
 
-[See the other features](docs/FEATURES.md) or read the [game guide (PDF, 7 pages)](docs/Funkenfuchs-Guide.pdf), which explains every setting, item and enemy.
+[See the other features](docs/FEATURES.md) or read the [game guide (PDF, 10 pages)](docs/Funkenfuchs-Guide.pdf), which explains every setting, item and enemy.
 
 ## Controls
 
@@ -41,6 +45,14 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 | Drop through a ledge | Down or S | | D-pad down |
 | Pause | P or Esc | Pause button | Menu |
 | Sound on or off | M | Speaker button | |
+
+On a computer, you can change the keys for Fips under **Controls** in the menu or while paused. P, Esc and M are fixed.
+
+## Benchmark
+
+![Fips running through a level on his own, with the frame rate at the bottom right](docs/images/en/benchmark.jpg)
+
+Choose **Benchmark** in the menu and pick a level. Fips plays it on his own while many extra effects run. The game starts with the best graphics and steps down until your device holds 60 frames per second. You can apply the recommended settings with one click.
 
 ## Verify the download
 
@@ -91,7 +103,11 @@ The full source is in [`src/`](src):
 | `lang.js` | All in-game text in English and German |
 | `sim.js` | Game rules, physics and all levels |
 | `art.js` | Characters, textures and backgrounds |
+| `welten.js` | Look of worlds 11 to 20, including the bosses Krall and Umbra |
+| `bosse.js` | Look of the other bosses except Magmor and Nox |
 | `gfx.js` | Graphics settings and WebGL effects |
+| `demo.js` | Recorded runs for the benchmark |
+| `bench.js` | Picks and evaluates the settings in the benchmark |
 | `main.js` | Game loop, controls and sound |
 
 To change the game, edit these files and rebuild `index.html` with [Node.js](https://nodejs.org):
@@ -110,7 +126,10 @@ node tests/kammern.js index.html 0        # treasure chamber of level 1
 node tests/gegenstaende.js index.html     # items fall where you can reach them
 node tests/feuer.js index.html            # fireballs against all enemies
 node tests/sprachen.js                    # every language has all the texts
+node tests/benchmark.js                   # Fips reaches every goal in the benchmark
 ```
+
+After changing rules or levels, record the benchmark runs again with `node tools/demo.js`, then rebuild `index.html`.
 
 `node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev).
 

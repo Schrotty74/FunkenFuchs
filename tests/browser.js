@@ -9,4 +9,4 @@ await p.keyboard.press('p');await p.click('#box >> text=Grafik');await p.click('
 const win=()=>p.evaluate(()=>{const W=__fips.W;W.bossDead=true;W.p.x=W.ex.x;W.p.y=W.ex.y;W.p.vy=0});
 await win();await p.waitForTimeout(5000);console.log(await dlg());await p.click('#box .big');await p.waitForTimeout(500);console.log(await st());
 await p.evaluate(()=>{const W=__fips.W;W.lives=1;W.p.y=2000;W.p.hp=1});await p.waitForTimeout(5000);console.log(await dlg());
-await p.evaluate(()=>__fips.start(9));await p.waitForTimeout(300);await win();await p.waitForTimeout(5000);console.log(await dlg());await p.click('text=Zum Menü');await p.waitForTimeout(2500);console.log(await st());console.log('Fehler',e);await b.close()})()
+await p.evaluate(()=>__fips.start(Sim.LEVELS.length-1));await p.waitForTimeout(300);await win();await p.waitForTimeout(5000);console.log(await dlg());await p.click('text=Zum Menü');await p.waitForTimeout(2500);console.log(await st());console.log('Fehler',e);await b.close()})()

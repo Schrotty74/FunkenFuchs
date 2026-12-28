@@ -6,30 +6,34 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
-Funkenfuchs ist ein Jump'n'Run für den Browser. Du spielst Fips, einen kleinen Fuchs mit türkisem Schal, und bringst zehn Welten ihr Licht zurück. Dabei rennst und springst du, wirfst Feuerbälle und rutschst durch Rohre in unterirdische Schatzkammern.
+Funkenfuchs ist ein Jump'n'Run für den Browser. Du spielst Fips, einen kleinen Fuchs mit türkisem Schal, und bringst zwanzig Welten ihr Licht zurück. Dabei rennst und springst du, wirfst Feuerbälle und rutschst durch Erdlöcher in unterirdische Schatzkammern.
 
 Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. Es startet auf Englisch, im Menü und in der Pause kannst du auf Deutsch umschalten.
 
-![Hauptmenü mit allen zehn Leveln](docs/images/de/menu.jpg)
+![Hauptmenü mit den Levelkarten](docs/images/de/menu.jpg)
 
-| Korallenriff | Schatzkammer | Endgegner Nox |
+| Korallenriff | Schatzkammer | Nox, Endgegner in Level 10 |
 |---|---|---|
 | ![Fips auf dem Meeresgrund zwischen Korallen und Quallen](docs/images/de/coral-reef.jpg) | ![Fips sammelt unter der Erde Diamanten](docs/images/de/treasure-chamber.jpg) | ![Fips wirft vor einem Ringplaneten Feuerbälle auf Nox](docs/images/de/boss-nox.jpg) |
 
+| Kirschblütengarten | Neonstadt | Umbra, der letzte Endgegner |
+|---|---|---|
+| ![Fips zwischen Kirschbäumen und roten Toren](docs/images/de/blossom-garden.jpg) | ![Fips auf einem Dach zwischen Neonschildern](docs/images/de/neon-city.jpg) | ![Fips wirft vor einer Sonnenfinsternis Feuerbälle auf Umbra](docs/images/de/boss-umbra.jpg) |
+
 ## Die 10 wichtigsten Funktionen
 
-1. Zehn Level mit eigenem Thema, vom Dschungel über die Kristallhöhle bis zu Bonbontal und Raumstation
+1. Zwanzig Level mit eigenem Thema, vom Dschungel über das Korallenriff bis zu Piratenbucht und Neonstadt
 2. Leicht, Mittel und Schwer mit unterschiedlich vielen Herzen, Leben und Gegnern, auf Schwer auch mit Zeitlimit
-3. In jedem Level ein Rohr, das in eine Schatzkammer voller Diamanten führt
+3. In jedem Level ein Erdloch, das in eine Schatzkammer voller Diamanten führt
 4. Feuerbälle gegen normale Gegner und Endgegner
-5. Zwei Endgegner: Magmor in Level 5 und Nox in Level 10
+5. Zwanzig Endgegner, am Ende jedes Levels ein anderer
 6. Schwimmen im Korallenriff, rutschiges Eis auf den Gipfeln und geringe Schwerkraft im All
 7. Spielbar auf Englisch und Deutsch, im Browser oder ohne Internet
-8. Grafikstufen von Niedrig bis Ultra mit Automatik, dazu Leucht- und Farbeffekte auf dem Grafikchip
-9. Steuerung per Touch, Tastatur oder Gamepad
+8. Grafikstufen von Niedrig bis Ultra mit Automatik, dazu 720p, 1080p oder 4K zur Auswahl und ein Benchmark, der passende Einstellungen empfiehlt
+9. Steuerung per Touch, Gamepad oder Tastatur mit frei wählbaren Tasten
 10. Figuren, Landschaften, Musik und Geräusche entstehen vollständig im Code
 
-[Alle weiteren Funktionen](docs/FEATURES.de.md) findest du auf einer eigenen Seite. Die [Spielanleitung (PDF, 7 Seiten)](docs/Funkenfuchs-Anleitung.pdf) erklärt jede Einstellung, jeden Gegenstand und jeden Gegner.
+[Alle weiteren Funktionen](docs/FEATURES.de.md) findest du auf einer eigenen Seite. Die [Spielanleitung (PDF, 10 Seiten)](docs/Funkenfuchs-Anleitung.pdf) erklärt jede Einstellung, jeden Gegenstand und jeden Gegner.
 
 ## Steuerung
 
@@ -41,6 +45,14 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 | Durch einen Steg fallen | Pfeil runter oder S | | Steuerkreuz runter |
 | Pause | P oder Esc | Pause-Knopf | Menü |
 | Ton an oder aus | M | Lautsprecher-Knopf | |
+
+Die Tasten für Fips kannst du am Computer im Menü oder in der Pause unter **Tasten** ändern. P, Esc und M sind fest vergeben.
+
+## Benchmark
+
+![Fips läuft allein durch ein Level, unten rechts steht die Bildrate](docs/images/de/benchmark.jpg)
+
+Unter **Benchmark** im Menü spielt Fips ein Level deiner Wahl von allein durch, während viele zusätzliche Effekte laufen. Das Spiel beginnt mit der besten Grafik und schaltet herunter, bis dein Gerät 60 Bilder pro Sekunde hält. Die Empfehlung am Ende übernimmst du mit einem Klick.
 
 ## Download prüfen
 
@@ -91,7 +103,11 @@ Der komplette Quellcode liegt in [`src/`](src):
 | `lang.js` | Alle Texte im Spiel auf Englisch und Deutsch |
 | `sim.js` | Spielregeln, Physik und alle Level |
 | `art.js` | Figuren, Texturen und Hintergründe |
+| `welten.js` | Aussehen der Welten 11 bis 20 samt den Endgegnern Krall und Umbra |
+| `bosse.js` | Aussehen der übrigen Endgegner außer Magmor und Nox |
 | `gfx.js` | Grafikstufen und WebGL-Effekte |
+| `demo.js` | Aufgezeichnete Durchläufe für den Benchmark |
+| `bench.js` | Auswahl und Auswertung der Einstellungen im Benchmark |
 | `main.js` | Spielablauf, Steuerung und Ton |
 
 Wenn du das Spiel verändern willst, bearbeite diese Dateien und baue `index.html` mit [Node.js](https://nodejs.org) neu:
@@ -110,7 +126,10 @@ node tests/kammern.js index.html 0        # Schatzkammer von Level 1
 node tests/gegenstaende.js index.html     # Gegenstände fallen an erreichbare Stellen
 node tests/feuer.js index.html            # Feuerbälle gegen alle Gegner
 node tests/sprachen.js                    # jede Sprache enthält alle Texte
+node tests/benchmark.js                   # Fips erreicht im Benchmark jedes Ziel
 ```
+
+Nach Änderungen an Regeln oder Leveln musst du die Durchläufe für den Benchmark mit `node tools/demo.js` neu aufzeichnen und danach `index.html` neu bauen.
 
 `node tests/browser.js` klickt sich in einem echten Browser durch die Menüs und braucht dafür [Playwright](https://playwright.dev).
 
