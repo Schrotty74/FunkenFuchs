@@ -12,13 +12,20 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 
 ![Main menu with the level cards](docs/images/en/menu.jpg)
 
-| Coral reef | Treasure chamber | Nox, the boss of level 10 |
-|---|---|---|
-| ![Fips on the sea floor among corals and jellyfish](docs/images/en/coral-reef.jpg) | ![Fips collecting diamonds underground](docs/images/en/treasure-chamber.jpg) | ![Fips throwing fireballs at Nox in front of a ringed planet](docs/images/en/boss-nox.jpg) |
-
-| Blossom Garden | Neon City | Umbra, the final boss |
-|---|---|---|
-| ![Fips between cherry trees and red gates](docs/images/en/blossom-garden.jpg) | ![Fips on a rooftop between neon signs](docs/images/en/neon-city.jpg) | ![Fips throwing fireballs at Umbra in front of a solar eclipse](docs/images/en/boss-umbra.jpg) |
+<table>
+<tr><th width="33%">Coral reef</th><th width="33%">Treasure chamber</th><th width="33%">Nox, the boss of level 10</th></tr>
+<tr>
+<td><img src="docs/images/en/coral-reef.jpg" width="100%" alt="Fips on the sea floor among corals and jellyfish"></td>
+<td><img src="docs/images/en/treasure-chamber.jpg" width="100%" alt="Fips collecting diamonds underground"></td>
+<td><img src="docs/images/en/boss-nox.jpg" width="100%" alt="Fips throwing fireballs at Nox in front of a ringed planet"></td>
+</tr>
+<tr><th width="33%">Blossom Garden</th><th width="33%">Neon City</th><th width="33%">Umbra, the final boss</th></tr>
+<tr>
+<td><img src="docs/images/en/blossom-garden.jpg" width="100%" alt="Fips between cherry trees and red gates"></td>
+<td><img src="docs/images/en/neon-city.jpg" width="100%" alt="Fips on a rooftop between neon signs"></td>
+<td><img src="docs/images/en/boss-umbra.jpg" width="100%" alt="Fips throwing fireballs at Umbra in front of a solar eclipse"></td>
+</tr>
+</table>
 
 ## Top 10 features
 

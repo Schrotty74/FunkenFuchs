@@ -12,13 +12,20 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 
 ![Hauptmenü mit den Levelkarten](docs/images/de/menu.jpg)
 
-| Korallenriff | Schatzkammer | Nox, Endgegner in Level 10 |
-|---|---|---|
-| ![Fips auf dem Meeresgrund zwischen Korallen und Quallen](docs/images/de/coral-reef.jpg) | ![Fips sammelt unter der Erde Diamanten](docs/images/de/treasure-chamber.jpg) | ![Fips wirft vor einem Ringplaneten Feuerbälle auf Nox](docs/images/de/boss-nox.jpg) |
-
-| Kirschblütengarten | Neonstadt | Umbra, der letzte Endgegner |
-|---|---|---|
-| ![Fips zwischen Kirschbäumen und roten Toren](docs/images/de/blossom-garden.jpg) | ![Fips auf einem Dach zwischen Neonschildern](docs/images/de/neon-city.jpg) | ![Fips wirft vor einer Sonnenfinsternis Feuerbälle auf Umbra](docs/images/de/boss-umbra.jpg) |
+<table>
+<tr><th width="33%">Korallenriff</th><th width="33%">Schatzkammer</th><th width="33%">Nox, Endgegner in Level 10</th></tr>
+<tr>
+<td><img src="docs/images/de/coral-reef.jpg" width="100%" alt="Fips auf dem Meeresgrund zwischen Korallen und Quallen"></td>
+<td><img src="docs/images/de/treasure-chamber.jpg" width="100%" alt="Fips sammelt unter der Erde Diamanten"></td>
+<td><img src="docs/images/de/boss-nox.jpg" width="100%" alt="Fips wirft vor einem Ringplaneten Feuerbälle auf Nox"></td>
+</tr>
+<tr><th width="33%">Kirschblütengarten</th><th width="33%">Neonstadt</th><th width="33%">Umbra, der letzte Endgegner</th></tr>
+<tr>
+<td><img src="docs/images/de/blossom-garden.jpg" width="100%" alt="Fips zwischen Kirschbäumen und roten Toren"></td>
+<td><img src="docs/images/de/neon-city.jpg" width="100%" alt="Fips auf einem Dach zwischen Neonschildern"></td>
+<td><img src="docs/images/de/boss-umbra.jpg" width="100%" alt="Fips wirft vor einer Sonnenfinsternis Feuerbälle auf Umbra"></td>
+</tr>
+</table>
 
 ## Die 10 wichtigsten Funktionen
 
