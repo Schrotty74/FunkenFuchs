@@ -138,7 +138,7 @@ node tests/benchmark.js                   # Fips erreicht im Benchmark jedes Zie
 
 Nach Änderungen an Regeln oder Leveln musst du die Durchläufe für den Benchmark mit `node tools/demo.js` neu aufzeichnen und danach `index.html` neu bauen.
 
-`node tests/browser.js` klickt sich in einem echten Browser durch die Menüs und braucht dafür [Playwright](https://playwright.dev).
+`node tests/browser.js` klickt sich in einem echten Browser durch die Menüs und braucht dafür [Playwright](https://playwright.dev). Das gilt auch für `node tests/touch.js`, den Test der Touch-Steuerung.
 
 Mit Playwright entstehen auch die Screenshots und beide Spielanleitungen:
 

@@ -93,6 +93,8 @@
   /* Finger dürfen zwischen links und rechts gleiten */
   const fingers = new Map(), pick = (x, y) => { const F = $('tf').getBoundingClientRect(); if (Math.hypot(x - F.left - F.width / 2, y - F.top - F.height / 2) < F.width / 2 + 9) return 'f'; for (const [id, k] of PADS) { if (k === 'f') continue; const b = $(id).getBoundingClientRect(); if (x > b.left - 8 && x < b.right + 8) return k; } return x > innerWidth / 2 ? 'j' : null; };
   const sync = () => { const o = tch.j; tch.l = tch.r = tch.j = tch.f = 0; for (const k of fingers.values()) if (k) tch[k] = 1; if (tch.j && !o) jEdge = true; for (const [id, k] of PADS) $(id).classList.toggle('on', !!tch[k]); };
+  /* Langes Drücken öffnet auf dem iPhone sonst die Textlupe, user-select allein verhindert das nicht */
+  addEventListener('touchstart', e => { if (mode === 'play' && (e.target.closest('#touch') || !e.target.closest('button'))) e.preventDefault(); }, { passive: false });
   addEventListener('pointerdown', e => { if (mode !== 'play' || bench || e.pointerType === 'mouse' || e.target.closest('#hud button')) return; $('touch').hidden = false; fingers.set(e.pointerId, pick(e.clientX, e.clientY)); sync(); });
   addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, pick(e.clientX, e.clientY)); sync(); } });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (fingers.delete(e.pointerId)) sync(); });

@@ -138,7 +138,7 @@ node tests/benchmark.js                   # Fips reaches every goal in the bench
 
 After changing rules or levels, record the benchmark runs again with `node tools/demo.js`, then rebuild `index.html`.
 
-`node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev).
+`node tests/browser.js` plays through the menus in a real browser and needs [Playwright](https://playwright.dev). So does `node tests/touch.js`, which checks the touch controls.
 
 Playwright is also used to create the screenshots and both game guides:
 
