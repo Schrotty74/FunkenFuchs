@@ -250,7 +250,7 @@ const Sim = (() => {
      R Fuchsbau: Loch zur Schatzkammer, 2 breit (in der Kammer: Loch zurück)  D Diamantenfeld xBreite yHöhe */
   const LEVELS = [
     { id: 'dschungel', fluid: 'water', mini: 1, boss: 'Dornax', moves: ['throw', 'call'], map: [
-      '15/4 c7,0x4 B4,3 B5,3 B6,3 Q5,6',
+      '15/4 c7,0x4 B4,2 B5,2 Q7,4 B8,4',
       '13/4 w8 Q10,3 B8,3 Q6,3',
       '~3 a0,2',
       '9/4 w4 c2,0x2',
@@ -292,14 +292,14 @@ const Sim = (() => {
       '~4/2 a0,2',
       '10/4/2 J3 P5,5x4 G7,7 c5,6x2 w7',
       '~11/3 M0,-1x3r3 M6,-1x3r2+ C6,-1x4 c4,2x4',
-      '12/4/3 h8 w10 f5,1* W3,3 B4,3 B6,5 B7,5',
+      '12/4/3 h8 w10 f5,1* W3,3 B4,3 B6,4 B7,4',
       '6/6/3 f3,3 c2,0x2',
       '~3/3 a0,2 f1,3*',
       '11/5/4 ^3x2 ^7x2 I5,6+ c3,3x2 c7,3x2',
       '~7/3 C1,0x2 C4,1x2 c1,1x2 c4,2x2',
       '12/4/3 #2,0x2y1 #4,0x1y3 #6,0x2y2 c3,2 c4,4 c5,0 c6,3 c7,3 G4,4 w9 w9 h9*',
       '~4/3 a0,2',
-      '9/6/2 s4 c2,0x2 B5,3 Q6,3 B7,3 B6,6',
+      '9/6/2 s4 c2,0x2 B5,3 Q6,3 B7,4 B8,4',
       '14/4/3 I4,8 I7,8 t10 c4,0x5',
       '8/4/2 K1 Q3,3 H5,4 c3,0x3',
       '26/4/2 #0,0x1y1 X15 P5,3x4 P17,3x4 E23'] },
@@ -323,7 +323,7 @@ const Sim = (() => {
       '10/6 h4 f7,2 c2,0x3',
       '~5 V1,-1x3r3 c1,4x3',
       '8/8 t6 W2,3 B3,3 B5,5 B6,5',
-      '13/4 c1,4x3 w4 s8 w10+ ^6x1* B9,3 Q10,3 B11,3 B10,6',
+      '13/4 c1,4x3 w4 s8 w10+ ^6x1* B8,2 B10,3 Q11,3 B12,4',
       '~9 M0,-1x2r3 M7,-1x2r-1 c3,1x3',
       '10/5 G6,0 h7 c5,0x1 B1,0 B4,0 B4,1 Q2,4 B3,4',
       '~4 a0,2 f2,2+',
@@ -331,7 +331,7 @@ const Sim = (() => {
       '8/4 K1 Q2,3 B3,3 H4,3 c2,0x4',
       '26/4 #0,0x1y1 X15 P10,3x5 E23'] },
     { id: 'eis', fluid: 'ice', ice: 1, mini: 1, boss: 'Frostor', moves: ['roll', 'jump'], map: [
-      '14/4 c6,0x4 B12,3 Q11,3 B10,3 Q11,6',
+      '14/4 c6,0x4 B9,2 Q10,2 B12,4 Q13,4',
       '11/4 w6 Q8,2 Q5,4 B4,4',
       '~3 a0,2',
       '8/6 c2,0x3 h5',
@@ -359,7 +359,7 @@ const Sim = (() => {
       '8/5 K1 B3,0 B4,0 B4,1 H5,5 c1,1x2',
       '26/5 #0,0x1y1 X15 P3,2x2 P8,4x2 P17,2x4 E23'] },
     { id: 'vulkan', fluid: 'lava', boss: 'Magmor', map: [
-      '13/4 c6,0x3 B6,3 B7,3 B8,3 Q7,6',
+      '13/4 c6,0x3 B5,2 B7,4 Q8,4 B9,4',
       '~3 a0,3 L1',
       '10/4 w4 w7 H1,3 B3,3 Q5,3',
       '~4 a0,2',
@@ -379,7 +379,7 @@ const Sim = (() => {
       '~4 a0,2 f2,3+',
       '9/4 J2 P4,5x3 G5,7 c4,6x3 h6 w7+',
       '~10 C1,0x2 C4,1x2 C7,0x2 L3 L6+ c1,1x2 c4,2x2 c7,1x2',
-      '10/5 K1 c4,0x3 H7,3 B6,3 B4,5 H3,5',
+      '10/5 K1 c4,0x3 H7,3 B6,3 B4,4 H3,4',
       '26/4 #0,0x1y1 X15 P6,2x2 P11,4x3 P17,2x2 E23'] },
     { id: 'riff', fluid: 'ink', swim: 1, mini: 1, boss: 'Tentako', moves: ['geyser', 'fan'], map: [
       '14/4 c6,1x4 B8,2 Q10,3 B12,4 B13,4',
@@ -466,7 +466,7 @@ const Sim = (() => {
       '~9 M0,-1x3r6 c3,2x4',
       '8/7 w4 P5,2x3 G6,4 f3,3+',
       '10/4/4 I3,7 I6,7 c2,0x6 w8+',
-      '12/5 K1 f8,2 h9+ B5,3 W6,3 B7,3 B6,6',
+      '12/5 K1 f8,2 h9+ B4,3 W5,3 B6,4 B7,4',
       '~11 C1,0x2 C4,1x2 C7,0x2 C9,0x1 c1,1x2 c4,2x2 c7,1x2',
       '10/6 f3,3 f7,3 s5 c2,0x3',
       '~4 a0,2',
@@ -551,7 +551,7 @@ const Sim = (() => {
       '~4 a0,2',
       '13/4 #3,0x3y1 #4,1x1y1 #7,0x1y2 c3,2 c4,3 c5,2 c6,0 c7,3 G4,3 w9 t11*',
       '~5 V1,-1x3r3 c1,3x3',
-      '14/6 w6 s9 w11+ c5,0x5 S4,3 B5,3 B7,5 B8,5',
+      '14/6 w6 s9 w11+ c5,0x5 S4,3 B5,3 B7,4 B8,4',
       '8/6 K1 Q3,3 H5,4 c3,0x3',
       '26/6 #0,0x1y1 X15 P6,3x2 P10,2x4 P17,3x2 E23'] },
     { id: 'pilz', fluid: 'acid', mini: 1, boss: 'Fungor', moves: ['jump', 'fan'], map: [
@@ -630,11 +630,11 @@ const Sim = (() => {
       '10/5 K1 c4,0x3 B3,2 H5,3 B7,4 H8,4',
       '26/4 #0,0x1y1 X15 P4,2x4 P10,4x2 P16,2x4 E23'] },
     { id: 'neon', fluid: 'plasma', mini: 1, boss: 'Voltaro', moves: ['dive', 'fan'], map: [
-      '14/4 c6,0x4 B9,3 B8,3 B6,5 B5,5',
+      '14/4 c6,0x4 B9,3 B8,3 B6,4 B5,4',
       '~4 a0,2',
       '9/6 w5 c2,0x3',
       '~4 a0,2',
-      '9/8 t6 f7,3+ B4,3 Q5,3 B6,3 Q5,6',
+      '9/8 t6 f7,3+ B3,3 Q4,3 B5,4 Q6,4',
       '~7 P1,0x2 C4,-1x2 c1,1x2 c4,0x2',
       '12/5 ^3x2 ^7x2 P3,2x2 c3,3x2 c7,3x2 G4,5 w10',
       '~5 C1,0x3 c1,1x3',
@@ -660,11 +660,11 @@ const Sim = (() => {
       '14/4/2 c6,0x4 B10,4 Q9,4 B8,4 Q6,2',
       '12/4/2 w9 Q10,2 B7,4 B6,4',
       '~4/2 a0,2',
-      '10/6/2 h5 c2,0x3 f7,3+ B5,3 B4,3 B2,5 Q1,5',
+      '10/6/2 h5 c2,0x3 f7,3+ B5,3 B4,3 B2,4 Q1,4',
       '~6/2 C1,0x3 C4,0x1 c1,1x3',
       '12/4/2 P2,2x3 P6,4x3 c2,3x3 c6,5x3 G7,6 w8',
       '~4/2 a0,2',
-      '9/5/3 t6 c4,0x2 B6,3 H7,3 B8,3 B7,6',
+      '9/5/3 t6 c4,0x2 B4,2 B6,3 H7,3 B8,3',
       '8/4/2 R5',
       '~9/2 M0,-1x3r6 c3,2x4',
       '12/5/2 K1 w7 w9+ W4,3 B6,3 B8,3',
@@ -722,12 +722,12 @@ const Sim = (() => {
       '10/8 f6,3 t7 c4,0x3 B1,0 B2,0 B2,1 W4,4 B5,4',
       '~4 a0,2',
       '12/5 J2 P4,5x3 P8,6x3 c4,6x3 G9,8 w7',
-      '~10 M0,-1x3r3 M6,-1x2r2 a4,2 f5,4+',
+      '~10 M0,-1x3r3 M6,-1x2r2 a0,2 f5,4+',
       '9/7 s4 h6 c2,0x3',
       '~9 C1,0x2 P4,1x2 C7,0x1 c1,1x2 c4,2x2',
       '12/4 #2,0x2y1 #4,0x1y3 #6,0x2y2 c4,4 c5,0 c6,3 c7,3 G4,4 w9 t11+',
       '~4 a0,2',
-      '9/6 w5 w7+ f7,3* c2,0x3 B3,3 S4,3 B5,3 B4,6',
+      '9/6 w5 w7+ f7,3* c2,0x3 B2,2 B4,3 S5,3 B6,4',
       '~7 C1,0x2 C4,0x2 c1,1x2 c4,1x2',
       '14/5 s6 w8 t11 h12+ c5,0x5 B10,3 B9,3 Q8,3 B7,3 B6,3',
       '8/5 K1 B4,3 H5,3 B6,3 c2,0x4',
@@ -747,7 +747,7 @@ const Sim = (() => {
       '10/7 J2 P4,5x4 c4,6x4 G6,8 w6',
       '~4 a0,2 f2,3+',
       '12/4 ^2x3 ^7x3 #5,0x1y2 G5,5 c7,3x3 f9,3',
-      '~10 M0,-1x3r3 M6,-1x2r2 L4+ a4,2',
+      '~10 M0,-1x3r3 M6,-1x2r2 L4+ a0,2',
       '11/6 s4 t8 c5,0x2 h6+ S4,2 B7,4 B8,4',
       '~4 a0,2 L1+',
       '9/7 w4 w6 f7,3* c2,0x3',
@@ -761,7 +761,22 @@ const Sim = (() => {
     ['2/16', '6/3/3', '5/4/3 D0,0x5y3', '5/6/3 D0,0x5y3', '4/7/3 D0,0x4y2', '5/6/3 D0,0x5y3', '5/4/3 D0,0x5y3', '7/3/3 R3', '2/16'],
     ['2/16', '6/3/3', '24/3/3 J1 P3,5x6 D3,6x6y3 D3,0x6y3 P11,2x3 D11,3x3y2 J16 P18,5x5 D18,6x5y3 D18,0x5y3', '7/3/3 R3', '2/16'],
     ['2/16', '6/3/3', '23/3/3 #1,0x3y1 #4,0x3y2 #7,0x3y3 D1,1x3y2 D4,2x3y2 D7,3x3y3 D11,0x5y4 #17,0x3y3 #20,0x3y1 D17,3x3y3 D20,1x3y3', '7/3/3 R3', '2/16'],
-    ['2/16', '6/3/3', '24/3/3 D0,0x4y4 P5,2x3 D5,3x3y2 P9,4x5 D9,5x5y3 D9,0x5y2 P15,2x3 D15,3x3y2 D19,0x5y4', '6/3/3 R2', '2/16']
+    ['2/16', '6/3/3', '24/3/3 D0,0x4y4 P5,2x3 D5,3x3y2 P9,4x5 D9,5x5y3 D9,0x5y2 P15,2x3 D15,3x3y2 D19,0x5y4', '6/3/3 R2', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 P2,2x4 D2,3x4y3 D2,0x4y2 P8,2x4 D8,3x4y3 D8,0x4y2 P14,2x4 D14,3x4y3 D14,0x4y2 D20,0x3y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '4/4/3 D0,0x4y3', '4/5/3 D0,0x4y3', '4/6/3 D0,0x4y3', '4/7/3 D0,0x4y3', '5/3/3 D0,0x5y4', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 #5,0x13y1 #7,1x9y1 #9,2x5y1 D0,0x5y3 D5,1x2y2 D7,2x2y2 D9,3x5y4 D14,2x2y2 D16,1x2y2 D18,0x5y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 P1,2x4 D1,3x4y2 P6,4x4 D6,5x4y3 P12,2x4 D12,3x4y2 P17,4x4 D17,5x4y3 D4,0x14y2', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 J2 P5,5x3 D5,6x3y3 D4,0x4y3 J9 P12,5x3 D12,6x3y3 D11,0x4y3 J16 P19,5x3 D19,6x3y3 D18,0x4y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 P5,2x13 D5,3x13y2 D5,0x13y2 D1,0x3y3 D19,0x4y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '6/6/3 D0,0x6y3', '11/3/3 D1,0x9y4', '6/6/3 D0,0x6y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '25/3/3 P2,2x3 D2,3x3y2 P7,4x5 D7,5x5y3 D7,1x5y2 P14,2x3 D14,3x3y2 P19,5x4 D19,6x4y2 D1,0x23y1', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '23/3/3 #2,0x2y1 #6,0x2y2 #10,0x2y3 #14,0x2y2 #18,0x2y1 D2,1x2y3 D6,2x2y3 D10,3x2y4 D14,2x2y3 D18,1x2y3 D4,0x2y4 D8,0x2y4 D12,0x2y4 D16,0x2y4', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '25/3/3 P3,2x6 D3,3x6y3 D3,0x6y2 P12,2x3 P16,5x5 D16,6x5y3 D12,0x8y2 D22,0x2y4', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '5/5/3 D0,0x5y3', '4/3/3 D0,0x4y3', '5/6/3 D0,0x5y3', '4/3/3 D0,0x4y3', '5/5/3 D0,0x5y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 P1,2x10 D1,3x10y2 P3,5x8 D3,6x8y3 D1,0x10y1 P14,2x9 D14,3x9y2', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '25/3/3 #1,0x3y1 #4,0x3y2 #7,0x3y3 P12,5x4 #18,0x3y2 D1,1x3y2 D4,2x3y2 D7,3x3y3 D12,6x4y3 D11,0x6y3 D18,2x3y3 D21,0x3y3', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '4/5/3 D0,0x4y3', '4/7/3 D0,0x4y3', '8/4/3 D0,0x8y4', '4/7/3 D0,0x4y3', '4/5/3 D0,0x4y2', '7/3/3 R3', '2/16'],
+    ['2/16', '6/3/3', '24/3/3 P2,2x4 D2,3x4y2 P7,5x10 D7,6x10y2 D11,8x2y1 D7,0x10y3 P18,2x4 D18,3x4y2', '7/3/3 R3', '2/16']
   ];
   const RX = /^(.)(-?\d+)(?:,(-?\d+))?(?:x(\d+))?(?:y(\d+))?(?:r(-?\d+))?([+*])?$/;
   const SIZE = { w: [38, 32], h: [36, 32], f: [38, 28], s: [42, 32], t: [40, 44] };
@@ -1119,6 +1134,7 @@ const Art = (() => {
     const key = id + st; if (mats[key]) return true; const w = work[key] ??= weave(id, st), end = performance.now() + ms;
     do { const q = w.next(); if (q.done) { mats[key] = q.value; delete work[key]; return true; } } while (performance.now() < end); return false;
   }
+  const forget = id => { for (const k of [id + 1, id + 2]) { delete mats[k]; delete work[k]; } };
   function* weave(id, st) {
     const th = TH[id], N = 384 / st, o = 2 / st, r = rng(id.length * 977 + id.charCodeAt(0)), C = th.cells;
     const pts = Array.from({ length: C * C }, () => [r(), r(), r()]);
@@ -1253,10 +1269,8 @@ const Art = (() => {
       [.05, 'b', (c, r) => { const x = 1010, y = 270, R = 128; glow(c, x, y, 260, '255,150,120', .5); const ring = (a, b) => { c.lineWidth = 17; c.strokeStyle = 'rgba(255,214,170,.85)'; c.beginPath(); c.ellipse(x, y, 226, 52, -.28, a, b); c.stroke(); c.lineWidth = 6; c.strokeStyle = 'rgba(210,130,190,.9)'; c.beginPath(); c.ellipse(x, y, 252, 62, -.28, a, b); c.stroke(); }; ring(Math.PI, TAU); c.save(); el(c, x, y, R, R, lin(c, x - R, y - R, x + R, y + R, '#ffcf9a', '#ef6f7e', '#6a2a80')); c.clip(); c.lineWidth = 15; c.strokeStyle = 'rgba(255,240,220,.22)'; for (const k of [-70, -24, 34, 80]) { c.beginPath(); c.ellipse(x, y + k, 170, 26, -.28, 0, TAU); c.stroke(); } c.restore(); ring(0, Math.PI); el(c, 330, 190, 48, 48, lin(c, 290, 150, 370, 240, '#a8f0ff', '#2a5ab8')); el(c, 318, 178, 10, 8, 'rgba(30,80,170,.4)'); el(c, 346, 206, 14, 10, 'rgba(30,80,170,.4)'); }],
       [.2, 'b', (c, r) => { many(c, r, 9, 130, (x, q) => { const h = 160 + q() * 250, w = 60 + q() * 60, y = LH - h; c.fillStyle = lin(c, x - w / 2, 0, x + w / 2, 0, '#3a3f86', '#1c1c50'); if (q() > .5) { c.beginPath(); c.arc(x, y, w / 2, Math.PI, 0); c.fill(); } else { c.fillRect(x - 4, y - 46, 8, 50); anim(c, x, 40, (g, t, X) => { const k = Math.sin(t * .05 + X) > 0 ? 1 : .15; glow(g, 0, y - 48, 36, '255,90,140', k); el(g, 0, y - 48, 4, 4, '#ffd0e0'); }); } c.fillRect(x - w / 2, y, w, h); anim(c, x, w, (g, t, X) => { for (let i = 0; i < 5; i++) { const n = Math.floor(t / 70 + i * .4), a = Math.abs(Math.sin(n * 12.9 + X + i * 7)), b = Math.abs(Math.sin(n * 4.1 + X * 2 + i * 3)); g.fillStyle = i % 2 ? '#d8fbff' : '#ffd8f6'; g.fillRect(-w / 2 + 8 + Math.floor(a * 4) * (w - 16) / 4, y + 14 + Math.floor(b * h / 28) * 25, 8, 6); } }); for (let i = 0; i < h / 25; i++) for (let k = 0; k < 4; k++) if (q() > .45) { c.fillStyle = q() > .3 ? '#8df0ff' : '#ffb0ea'; c.globalAlpha = .75; c.fillRect(x - w / 2 + 8 + k * (w - 16) / 4, y + 14 + i * 25, 8, 6); c.globalAlpha = 1; } }); mist(c, '90,40,150', .55); anim(c, 520, 120, (g, t) => { const k = t % 900; if (k > 420) return; const y = 640 - k * k * .012; puffsAt(g, t, y); g.translate(0, y); rr(g, -10, -52, 20, 50, 10, '#f0f4ff'); poly(g, [[-10, -40], [0, -72], [10, -40]], '#ff5a8a'); poly(g, [[-10, -16], [-21, 2], [-9, 0]], '#ff5a8a'); poly(g, [[10, -16], [21, 2], [9, 0]], '#ff5a8a'); el(g, 0, -34, 4.5, 4.5, '#5ad0ff'); }); }],
       [.42, 'b', (c, r) => { many(c, r, 6, 170, (x, q, i) => { const h = 120 + q() * 90; c.fillStyle = '#171a48'; c.fillRect(x - 11, LH - h, 22, h); c.save(); c.translate(x, LH - h); c.rotate(-.5 - q() * .4); c.fillStyle = lin(c, 0, -60, 0, 20, '#5a68b8', '#23285e'); c.beginPath(); c.ellipse(0, 0, 76, 34, 0, 0, Math.PI); c.fill(); el(c, 0, 0, 76, 13, '#7f90da'); c.strokeStyle = '#9ab0f0'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -50); c.stroke(); el(c, 0, -52, 6, 6, '#ff7ac0'); c.restore(); anim(c, x, 130, (g, t, X) => { for (let j = 0; j < 3; j++) { const k = ((t * .012 + j / 3 + X) % 1); g.globalAlpha = (1 - k) * .8; g.strokeStyle = '#ffb0e0'; g.lineWidth = 3; g.beginPath(); g.arc(-22, LH - h - 46, 12 + k * 74, -2.5, -1.3); g.stroke(); } g.globalAlpha = 1; }); }); const j = jag(r, 24, 670, 34); ridge(c, j, '#171a48', 4); }],
-      [.66, 'b', (c, r) => { many(c, r, 8, 120, (x, q) => { rr(c, x - 54, 672 + q() * 20, 108, 70, 9, '#0c0f2e'); for (let i = 0; i < 4; i++) el(c, x - 36 + i * 24, 700, 4, 4, i % 2 ? '#48e0e0' : '#c04ad0'); }); }]],
-    schatz: [
-      [.1, 'b', (c, r) => { for (let x = 0; x < LW; x += 200) { c.fillStyle = lin(c, 0, 80, 0, LH, '#1b7a78', '#0c3f4c'); c.beginPath(); c.moveTo(x + 24, LH); c.lineTo(x + 24, 260); c.arc(x + 100, 260, 76, Math.PI, 0); c.lineTo(x + 176, LH); c.fill(); glow(c, x + 100, 400, 150, '90,240,210', .35); } }],
-      [.25, 'b', (c, r) => { for (let x = 100; x < LW; x += 400) { c.fillStyle = lin(c, x - 30, 0, x + 30, 0, '#1f7f80', '#0b3a48'); c.fillRect(x - 27, 0, 54, LH); for (const y of [150, 560]) rr(c, x - 38, y, 76, 20, 5, '#d9a03a'); glow(c, x, 330, 95, '255,200,90', .8); rr(c, x - 9, 335, 18, 30, 4, '#8a5a1c'); flame(c, x, 318, 15); } many(c, r, 7, 190, (x, q) => { const s = 100 + q() * 60; c.fillStyle = lin(c, 0, LH - s, 0, LH, '#ffd862', '#a8661a'); c.beginPath(); c.moveTo(x - s * 1.4, LH); c.quadraticCurveTo(x - s * .4, LH - s * 1.3, x, LH - s * 1.15); c.quadraticCurveTo(x + s * .5, LH - s * 1.2, x + s * 1.4, LH); c.fill(); for (let i = 0; i < 46; i++) { const u = q() * 2 - 1, X = x + u * s, Y = LH - q() * s * .98 * (1 - Math.abs(u) * .85); el(c, X, Y, 9, 5, q() > .5 ? '#fff0a0' : '#e8a42e', q()); } for (let i = 0; i < 4; i++) shard(c, x + (q() - .5) * s, LH - 20 - q() * s * .6, 15, i * 9, JEWEL[i]); }); }]]
+      [.66, 'b', (c, r) => { many(c, r, 8, 120, (x, q) => { rr(c, x - 54, 672 + q() * 20, 108, 70, 9, '#0c0f2e'); for (let i = 0; i < 4; i++) el(c, x - 36 + i * 24, 700, 4, 4, i % 2 ? '#48e0e0' : '#c04ad0'); }); }]]
+    /* Schatzkammern: siehe kammern.js */
   };
   function layers(id, sc = 1, flat = false) { /* flat: ohne einzelne Bilder, für Vorschaubilder */ const seed = rng(id.charCodeAt(0) * 31 + 7); return PAINT[id].map(([f, a, fn]) => { const c = cv(LW * sc, LH * sc), g = c.getContext('2d'); Object.assign(g, { parts: [], kids: [], sc, flat }); g.scale(c.width / LW, sc); fn(g, seed); g.kids = null; return { f, a, c, parts: g.parts }; }); }
   const aur = cv(1, 90), rays = {}, ray = col => rays[col] || (rays[col] = (() => { const k = cv(1, 128), g = k.getContext('2d'); g.fillStyle = lin(g, 0, 0, 0, 128, `rgba(${col},0)`, `rgba(${col},.09)`, `rgba(${col},.3)`, `rgba(${col},0)`); g.fillRect(0, 0, 1, 128); return k; })());
@@ -1356,11 +1370,11 @@ const Art = (() => {
   function plants(c, list, t) { for (const p of list) { c.save(); c.translate(p.x, p.hy); stamp(c, p, t); c.restore(); } }
   /* live: Bewegliches wird nicht eingemalt, sondern in k.plants gesammelt */
   function chunk(W, id, x0, n, sc, live = false) {
-    const H = Sim.H, th = TH[id], k = cv(n * T * sc, H * T * sc), c = k.getContext('2d'); c.scale(sc, sc); c.translate(-x0 * T, 0); k.plants = [];
+    const H = Sim.H, th = TH[id], k = cv(n * T * sc, H * T * sc), c = k.getContext('2d'); c.scale(k.width / n / T, k.height / H / T); c.translate(-x0 * T, 0); k.plants = [];
     const lo = x0 >= W.main ? W.rx : 0, hi = x0 >= W.main ? W.w - 1 : W.main - 1, S = (x, y) => y >= H || Sim.at(W, Math.max(lo, Math.min(hi, x)), Math.max(0, y)) === 1;
     const gnd = (x, y) => S(x, y) && !S(x, y - 1) && y > 5;
     for (let x = x0 - 3; x < x0 + n + 3; x++) { if (x < 0 || x >= W.w) continue; const r = rng(x * 7919 + W.li * 101); if (r() > .42) continue; for (let y = 6; y < H; y++) if (gnd(x, y) && Sim.at(W, x, y - 1) === 0 && gnd(x + 1, y)) { const X = x * T + 24 + r() * 12, Y = y * T, seed = r() * 1e9, a = swayOf(id, rng(seed)())[1]; if (!live || !a) deco(c, id, X, Y, rng(seed)); else if (x >= x0 && x < x0 + n) { const p = snap(g => deco(g, id, X, Y, rng(seed)), X, 140, Y - 260, Y + 12, sc); if (p) k.plants.push(Object.assign(p, { x: X, k: 'sway', a, hx: 0, hy: Y + 4 })); } break; } }
-    const g = cv(k.width, k.height), q = g.getContext('2d'); q.scale(sc, sc); q.translate(-x0 * T, 0); q.beginPath();
+    const g = cv(k.width, k.height), q = g.getContext('2d'); q.scale(k.width / n / T, k.height / H / T); q.translate(-x0 * T, 0); q.beginPath();
     for (let x = x0 - 1; x <= x0 + n; x++) for (let y = 0; y < H; y++) if (S(x, y)) { const u = !S(x, y - 1), d = !S(x, y + 1), l = !S(x - 1, y), r = !S(x + 1, y), R = 15; q.roundRect(x * T, y * T, T + (r ? 0 : 1), T + (d ? 0 : 1), [u && l ? R : 0, u && r ? R : 0, d && r ? R : 0, d && l ? R : 0]); }
     q.fillStyle = pat(q, id, sc < 1 ? 2 : 1); q.fill(); q.globalCompositeOperation = 'source-atop';
     const mw = n + 4, m = cv(mw, H + 2), mc = m.getContext('2d'), im = mc.createImageData(mw, H + 2), dp = hex(th.deep);
@@ -1499,7 +1513,7 @@ const Art = (() => {
   function fireball(c, x, y, r, t, dir) { glow(c, x, y, r * 4, '255,150,50', .95); c.fillStyle = '#ff6a1e'; c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x - dir * r * 1.8, y - r * .8, x - dir * (r * 3 + Math.sin(t * .8) * 5), y + Math.sin(t * .5) * 4); c.quadraticCurveTo(x - dir * r * 1.6, y + r * .9, x, y + r); c.fill(); el(c, x, y, r, r, '#ff9a2a'); el(c, x + dir * r * .15, y, r * .62, r * .62, '#fff2b0'); }
   function lamp(c, x, y, on, t) { c.lineCap = 'round'; rr(c, x - 14, y - 7, 28, 8, 3, '#3a2438'); c.strokeStyle = '#5a3a50'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x, y - 82); c.quadraticCurveTo(x, y - 96, x + 13, y - 96); c.stroke(); if (on) glow(c, x + 14, y - 72, 95 + Math.sin(t * .1) * 6, '255,215,110', .9); rr(c, x + 3, y - 90, 22, 5, 2, '#3a2438'); rr(c, x + 5, y - 85, 18, 24, 5, on ? lin(c, 0, y - 85, 0, y - 61, '#fffbd8', '#ffb52e') : '#7f8aa0'); rr(c, x + 3, y - 62, 22, 5, 2, '#3a2438'); if (on) shard(c, x + 14, y - 73, 8, t); }
   function portal(c, id, x, y, on, t) { const [d, m, l] = TH[id].stone; if (on) glow(c, x, y - 56, 150, '255,220,110', .8); el(c, x, y - 56, 44, 56, d); c.lineWidth = 13; c.strokeStyle = lin(c, x - 44, 0, x + 44, 0, l, m); c.beginPath(); c.ellipse(x, y - 56, 40, 52, 0, 0, TAU); c.stroke(); c.save(); el(c, x, y - 56, 33, 45, on ? lin(c, 0, y - 100, 0, y - 10, '#fff3b0', '#ffab3a', '#e0508a') : '#1b1026'); c.clip(); if (on) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 4; for (let k = 0; k < 3; k++) { c.beginPath(); for (let i = 0; i < 26; i++) { const q = i * .22 + t * .05 + k * 2.1; c.lineTo(x + Math.cos(q) * i * 1.7, y - 56 + Math.sin(q) * i * 2.2); } c.stroke(); } } c.restore(); for (let i = 0; i < 6; i++) { const q = i * TAU / 6 + .5; el(c, x + Math.cos(q) * 40, y - 56 + Math.sin(q) * 52, 4, 4, on ? '#ffe27a' : d); } rr(c, x - 50, y - 9, 100, 12, 4, m); rr(c, x - 50, y - 9, 100, 4, 2, l); if (on) shard(c, x, y - 58 + Math.sin(t * .06) * 4, 21, t); }
-  return { TH, prepare, cv, rng, lin, rad, el, poly, rr, glow, layers, layer, backdrop, plants, alive, solo, anim, twinkle, puffs, pulse, flame, block, plank, moving, chunk, fluid, fox, foe, boss, star, heart, shard, item, spring, lamp, portal, den, fireball, JEWEL, LH, LW, PAINT, wave, ridge, jag, crystal, blob, frond, palm, pine, mist, many, eye };
+  return { TH, prepare, forget, cv, rng, lin, rad, el, poly, rr, glow, layers, layer, backdrop, plants, alive, solo, anim, twinkle, puffs, pulse, flame, block, plank, moving, chunk, fluid, fox, foe, boss, star, heart, shard, item, spring, lamp, portal, den, fireball, JEWEL, LH, LW, PAINT, wave, ridge, jag, crystal, blob, frond, palm, pine, mist, many, eye };
 })();
 </script>
 <script id="welten">
@@ -1748,6 +1762,91 @@ const Art = (() => {
   for (const [id, { paint, ...th }] of Object.entries(WORLDS)) { Art.TH[id] = th; Art.PAINT[id] = paint; }
 }
 </script>
+<script id="kammern">
+/* ===== Schatzkammern: jede Welt hat eigene Farben, Wandbögen, Säulen und Lichter ===== */
+(() => {
+  const { TH, PAINT, LH, LW, lin, el, poly, rr, glow, many, anim, flame, shard, crystal, JEWEL } = Art;
+  const TAU = Math.PI * 2;
+  /* Welt: [dunkel, mittel, hell, Leuchtfarbe, Bogen, Säule, Licht] */
+  const ROOM = {
+    dschungel: ['#0b2f2c', '#14604a', '#3fa56a', '150,255,150', 'rund', 'wurzel', 'pilz'],
+    hoehle: ['#150f3a', '#33247a', '#6f58c8', '150,190,255', 'zacken', 'kristall', 'kristall'],
+    wueste: ['#3a1c2a', '#8a4630', '#d98a4a', '255,200,110', 'stufen', 'stein', 'fackel'],
+    eis: ['#0e2450', '#245a98', '#78b8e0', '190,240,255', 'spitz', 'kristall', 'kristall'],
+    vulkan: ['#1c0a14', '#5a1a22', '#b0442a', '255,130,50', 'zacken', 'stein', 'fackel'],
+    riff: ['#06264a', '#0f5f8c', '#35a8c0', '130,240,255', 'kreis', 'stein', 'kugel'],
+    wolken: ['#2c4a90', '#5a8ad0', '#b8dcff', '255,245,200', 'rund', 'gold', 'stern'],
+    zucker: ['#5a1a4a', '#b84a86', '#ff9cc8', '255,210,230', 'kreis', 'streifen', 'kugel'],
+    spuk: ['#120c28', '#3a2458', '#7a4a80', '255,160,70', 'spitz', 'stein', 'laterne'],
+    stern: ['#080a28', '#2a2a78', '#6a58c0', '140,230,255', 'sechseck', 'rohr', 'kugel'],
+    garten: ['#3a1638', '#8a3a68', '#e890b0', '255,200,220', 'kreis', 'holz', 'laterne'],
+    herbst: ['#38180e', '#8a3c18', '#d98030', '255,190,90', 'rund', 'wurzel', 'laterne'],
+    pilz: ['#1a1438', '#4a2f78', '#9a5ab8', '170,255,210', 'rund', 'wurzel', 'pilz'],
+    uhrwerk: ['#2a1a10', '#6a4420', '#b8843a', '255,210,120', 'zahnrad', 'gold', 'kugel'],
+    pirat: ['#1a1c2c', '#4a3a34', '#8a6840', '255,200,110', 'luke', 'holz', 'laterne'],
+    neon: ['#12082e', '#3a1470', '#8a2ab0', '255,80,220', 'sechseck', 'rohr', 'rohr'],
+    buecher: ['#241022', '#5a2438', '#9a5040', '255,210,130', 'regal', 'holz', 'kerze'],
+    spielzeug: ['#1c3a70', '#3a78b8', '#8ac8e8', '255,230,130', 'karten', 'streifen', 'stern'],
+    sturm: ['#141c30', '#34486a', '#7088a8', '170,210,255', 'zacken', 'stein', 'kristall'],
+    palast: ['#5a1a2a', '#b04a30', '#f0a040', '255,225,130', 'kuppel', 'gold', 'fackel']
+  };
+  const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+
+  /* Umriss der Wandöffnung, 200 breit, Boden bei LH */
+  const ARCH = {
+    rund: (c, x) => { c.moveTo(x + 24, LH); c.lineTo(x + 24, 260); c.arc(x + 100, 260, 76, Math.PI, 0); c.lineTo(x + 176, LH); },
+    spitz: (c, x) => { c.moveTo(x + 24, LH); c.lineTo(x + 24, 300); c.quadraticCurveTo(x + 34, 210, x + 100, 150); c.quadraticCurveTo(x + 166, 210, x + 176, 300); c.lineTo(x + 176, LH); },
+    zacken: (c, x) => { [[14, LH], [30, 420], [18, 300], [50, 215], [70, 250], [92, 170], [118, 235], [140, 190], [168, 280], [180, 430], [188, LH]].forEach(([a, b], i) => i ? c.lineTo(x + a, b) : c.moveTo(x + a, b)); },
+    stufen: (c, x) => { c.moveTo(x + 16, LH); for (const [a, b] of [[16, 380], [36, 380], [36, 310], [56, 310], [56, 240], [76, 240], [76, 180], [124, 180], [124, 240], [144, 240], [144, 310], [164, 310], [164, 380], [184, 380], [184, LH]]) c.lineTo(x + a, b); },
+    kreis: (c, x) => { for (const [y, r] of [[250, 78], [430, 78], [610, 78]]) { c.moveTo(x + 100 + r, y); c.arc(x + 100, y, r, 0, TAU); } },
+    sechseck: (c, x) => { for (const y of [220, 400, 580]) for (let i = 0; i < 6; i++) { const a = i * TAU / 6; c[i ? 'lineTo' : 'moveTo'](x + 100 + Math.cos(a) * 86, y + Math.sin(a) * 86); } },
+    kuppel: (c, x) => { c.moveTo(x + 40, LH); c.lineTo(x + 40, 360); c.bezierCurveTo(x - 10, 270, x + 80, 250, x + 100, 160); c.bezierCurveTo(x + 120, 250, x + 210, 270, x + 160, 360); c.lineTo(x + 160, LH); },
+    luke: (c, x) => { for (const y of [190, 370, 550]) c.roundRect(x + 22, y, 156, 130, 16); },
+    regal: (c, x) => { for (let y = 120; y < LH; y += 112) c.rect(x + 8, y, 184, 92); },
+    karten: (c, x) => { for (let y = 150, k = 0; y < LH; y += 120, k++) c.roundRect(x + (k % 2 ? 6 : 50), y, 100, 100, 14); },
+    zahnrad: (c, x) => { for (const [y, r] of [[250, 84], [500, 84]]) for (let i = 0; i < 48; i++) { const a = i * TAU / 48, q = i % 4 < 2 ? r : r - 16; c[i ? 'lineTo' : 'moveTo'](x + 100 + Math.cos(a) * q, y + Math.sin(a) * q); } }
+  };
+  const BOOK = ['#b8433a', '#3f7f86', '#d09a3a', '#6a4a90', '#4f8a50'];
+  const DECO = { /* Einzelheiten in den Öffnungen */
+    regal: (c, x, q, R) => { for (let y = 120; y < LH; y += 112) for (let a = 14; a < 176;) { const w = 9 + q() * 11, h = 48 + q() * 34; if (q() > .12) rr(c, x + a, y + 92 - h, w - 1.5, h, 2, mix(BOOK[q() * 5 | 0], R[0], .35)); a += w; } },
+    karten: (c, x, q, R) => { for (let y = 150, k = 0; y < LH; y += 120, k++) { c.fillStyle = mix(['#ff6a5a', '#ffd04a', '#5ad08a'][k % 3], R[0], .4); c.font = '64px "Lilita One", sans-serif'; c.textAlign = 'center'; c.fillText('FUX'[k % 3], x + (k % 2 ? 56 : 100), y + 73); } },
+    zahnrad: (c, x, q, R) => { for (const y of [250, 500]) { el(c, x + 100, y, 30, 30, R[0]); for (let i = 0; i < 5; i++) { const a = i * TAU / 5; el(c, x + 100 + Math.cos(a) * 48, y + Math.sin(a) * 48, 11, 11, R[0]); } } },
+    luke: (c, x, q, R) => { for (const y of [190, 370, 550]) { c.fillStyle = mix(R[2], R[0], .55); for (let i = 1; i < 4; i++) c.fillRect(x + 22, y + i * 32, 156, 3); c.fillRect(x + 97, y, 6, 130); } }
+  };
+  const PILLAR = {
+    stein: (c, x, R) => { c.fillStyle = lin(c, x - 30, 0, x + 30, 0, mix(R[1], R[2], .35), mix(R[0], R[1], .3)); c.fillRect(x - 27, 0, 54, LH); for (const y of [150, 560]) rr(c, x - 38, y, 76, 20, 5, '#d9a03a'); },
+    gold: (c, x, R) => { c.fillStyle = lin(c, x - 26, 0, x + 26, 0, '#ffe08a', '#d9982e', '#8a5418'); c.fillRect(x - 22, 0, 44, LH); c.fillStyle = 'rgba(90,45,10,.3)'; for (const o of [-11, 0, 11]) c.fillRect(x + o - 1.5, 0, 3, LH); for (const y of [130, 560]) rr(c, x - 36, y, 72, 26, 6, mix(R[1], R[2], .4)); },
+    holz: (c, x, R) => { c.fillStyle = lin(c, x - 20, 0, x + 20, 0, '#9a6236', '#4a2a18'); c.fillRect(x - 18, 0, 36, LH); rr(c, x - 120, 120, 240, 22, 5, '#6e4224'); rr(c, x - 24, 560, 48, 16, 4, mix(R[2], '#d9a03a', .5)); poly(c, [[x - 18, 142], [x - 70, 142], [x - 18, 200]], '#5a341c'); poly(c, [[x + 18, 142], [x + 70, 142], [x + 18, 200]], '#4a2a18'); },
+    wurzel: (c, x, R) => { c.fillStyle = lin(c, x - 40, 0, x + 40, 0, mix('#7a5030', R[1], .35), mix('#2a1a14', R[0], .4)); c.beginPath(); c.moveTo(x - 60, 0); c.bezierCurveTo(x - 10, 180, x - 44, 380, x - 76, LH); c.lineTo(x + 76, LH); c.bezierCurveTo(x + 24, 420, x + 20, 200, x + 66, 0); c.fill(); c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 4; for (const o of [-14, 6]) { c.beginPath(); c.moveTo(x + o, 0); c.bezierCurveTo(x + o + 14, 220, x + o - 14, 420, x + o * 2, LH); c.stroke(); } },
+    kristall: (c, x, R) => { const a = mix(R[2], '#ffffff', .25), b = mix(R[1], R[2], .5); for (const [o, w, h] of [[-26, 20, 330], [22, 22, 400], [0, 28, 560]]) { poly(c, [[x + o - w, LH], [x + o - w, LH - h + 50], [x + o, LH - h], [x + o, LH]], a); poly(c, [[x + o + w, LH], [x + o + w, LH - h + 50], [x + o, LH - h], [x + o, LH]], b); } poly(c, [[x - 30, 0], [x, 150], [x, 0]], a); poly(c, [[x + 30, 0], [x, 150], [x, 0]], b); },
+    streifen: (c, x, R) => { c.save(); c.beginPath(); c.rect(x - 22, 0, 44, LH); c.clip(); c.fillStyle = '#fff4ea'; c.fillRect(x - 22, 0, 44, LH); c.fillStyle = mix('#f0405a', R[1], .25); for (let y = -60; y < LH + 60; y += 64) poly(c, [[x - 22, y + 44], [x + 22, y], [x + 22, y + 32], [x - 22, y + 76]], c.fillStyle); c.fillStyle = lin(c, x - 22, 0, x + 22, 0, 'rgba(255,255,255,.25)', 'rgba(40,0,40,.4)'); c.fillRect(x - 22, 0, 44, LH); c.restore(); for (const y of [130, 570]) rr(c, x - 34, y, 68, 22, 11, '#ffcf5a'); },
+    rohr: (c, x, R) => { c.fillStyle = lin(c, x - 30, 0, x + 30, 0, mix(R[1], R[2], .2), R[0]); c.fillRect(x - 28, 0, 56, LH); for (const o of [-16, 16]) { rr(c, x + o - 7, 0, 14, LH, 0, `rgba(${R[3]},.18)`); rr(c, x + o - 2.5, 0, 5, LH, 0, `rgba(${R[3]},.95)`); } for (const y of [140, 400, 640]) rr(c, x - 34, y, 68, 16, 4, mix(R[0], '#000000', .3)); }
+  };
+  const orb = (c, x, y, s, R, sp = .05) => anim(c, x, s * 9, (g, t) => { glow(g, 0, y, s * 8, R[3], .55 + Math.sin(t * sp + x) * .2); el(g, 0, y, s, s, `rgba(${R[3]},1)`); el(g, -s * .25, y - s * .25, s * .45, s * .45, '#ffffff'); });
+  const LIGHT = {
+    fackel: (c, x) => { rr(c, x - 9, 335, 18, 30, 4, '#8a5a1c'); flame(c, x, 318, 15); },
+    kerze: (c, x) => { rr(c, x - 44, 352, 88, 8, 3, '#d9a03a'); for (const o of [-34, 0, 34]) { rr(c, x + o - 6, 322, 12, 30, 3, '#fff0d0'); flame(c, x + o, 312, 7); } },
+    laterne: (c, x, R) => { c.fillStyle = '#2a1a18'; c.fillRect(x - 1.5, 142, 3, 130); anim(c, x, 110, (g, t) => { g.save(); g.translate(0, 142); g.rotate(Math.sin(t * .02 + x) * .05); glow(g, 0, 158, 105, R[3], .6 + Math.sin(t * .09 + x) * .1); rr(g, -19, 132, 38, 52, 12, `rgba(${R[3]},.95)`); g.fillStyle = 'rgba(70,20,10,.45)'; g.fillRect(-7, 132, 2, 52); g.fillRect(5, 132, 2, 52); rr(g, -15, 125, 30, 9, 3, '#3a2018'); rr(g, -15, 182, 30, 8, 3, '#3a2018'); g.restore(); }); },
+    kugel: (c, x, R) => { rr(c, x - 16, 342, 32, 12, 4, '#d9a03a'); orb(c, x, 324, 14, R); },
+    pilz: (c, x, R) => { for (const [o, y, s] of [[-26, 350, 1], [22, 410, .8], [-14, 480, .65]]) { rr(c, x + o - 5 * s, y, 10 * s, 26 * s, 4, '#f0e8d0'); glow(c, x + o, y, 70 * s, R[3], .55); c.fillStyle = `rgba(${R[3]},.95)`; c.beginPath(); c.ellipse(x + o, y + 3, 28 * s, 22 * s, 0, Math.PI, 0); c.fill(); for (const k of [-12, 2, 13]) el(c, x + o + k * s, y - 7 * s, 3.5 * s, 3 * s, '#ffffff'); } },
+    kristall: (c, x, R) => { glow(c, x, 300, 120, R[3], .5); crystal(c, x, 350, 74, () => .5, '#ffffff', `rgba(${R[3]},1)`); rr(c, x - 26, 346, 52, 12, 4, mix(R[0], '#000000', .2)); },
+    stern: (c, x, R) => anim(c, x, 120, (g, t) => { const y = 300 + Math.sin(t * .025 + x) * 8; g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-1, 0, 2, y - 24); glow(g, 0, y, 110, R[3], .6); g.save(); g.translate(0, y); g.rotate(Math.sin(t * .02 + x) * .15); g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * TAU / 20 * 2 - Math.PI / 2, q = i % 2 ? 11 : 26; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fillStyle = '#ffd84a'; g.fill(); g.restore(); }),
+    rohr: (c, x, R) => orb(c, x, 330, 9, R, .12)
+  };
+  const pile = (x, q, i, c) => { const s = 100 + q() * 60; c.fillStyle = lin(c, 0, LH - s, 0, LH, '#ffd862', '#a8661a'); c.beginPath(); c.moveTo(x - s * 1.4, LH); c.quadraticCurveTo(x - s * .4, LH - s * 1.3, x, LH - s * 1.15); c.quadraticCurveTo(x + s * .5, LH - s * 1.2, x + s * 1.4, LH); c.fill(); for (let k = 0; k < 46; k++) { const u = q() * 2 - 1; el(c, x + u * s, LH - q() * s * .98 * (1 - Math.abs(u) * .85), 9, 5, q() > .5 ? '#fff0a0' : '#e8a42e', q()); } for (let k = 0; k < 4; k++) shard(c, x + (q() - .5) * s, LH - 20 - q() * s * .6, 15, k * 9, JEWEL[k]); };
+
+  let now = '';
+  /* Stellt die Schatzkammer auf die Welt um. Die Steintextur wird danach neu gerechnet. */
+  Art.vault = world => {
+    if (now === world) return; now = world; const R = ROOM[world], w = TH[world], th = TH.schatz; Art.forget('schatz');
+    Object.assign(th, { sky: [mix(R[0], '#000000', .25), mix(R[0], R[1], .45), mix(R[0], R[1], .9)], ramp: [mix(R[0], '#000000', .1), mix(R[0], R[1], .75), mix(R[1], R[2], .7)], deep: mix(R[0], '#000000', .45), glow: R[3], cells: w.cells, plate: w.plate, waffle: w.waffle, strata: w.strata, soft: 0, magma: w.magma });
+    PAINT.schatz = [
+      [.1, 'b', (c, r) => { for (let x = 0; x < LW; x += 200) { c.fillStyle = lin(c, 0, 80, 0, LH, mix(R[1], R[2], .25), mix(R[0], R[1], .35)); c.beginPath(); ARCH[R[4]](c, x); c.fill(); DECO[R[4]]?.(c, x, r, R); glow(c, x + 100, 400, 150, R[3], .22); } }],
+      [.25, 'b', (c, r) => { for (let x = 100; x < LW; x += 400) { PILLAR[R[5]](c, x, R); LIGHT[R[6]](c, x, R); } many(c, r, 7, 190, pile); }]];
+  };
+  Art.vault.ids = Object.keys(ROOM);
+})();
+</script>
 <script id="bosse">
 /* ===== Die Endgegner der 16 Level ohne Magmor, Nox, Krall und Umbra =====
    Jede Zeichnung ist etwa 108 breit und 104 hoch, Nullpunkt unten in der Mitte, Blick nach rechts.
@@ -1967,7 +2066,7 @@ const Gfx = (() => {
 const Demo = [
   '0000000000000000000000001000000000000000010000000000000001010000000000000000000000000000010000000000000000000000000000110100000000011100000000000100000000100000000000000000001000000000000000010000001000000000000000101000000000011111000010000000000000000110000000000000001000100000000000000001010000000000000000000000000000000000100000000000000000000202000002230033204433000022230350032420301400000000',
   '000000000000000000010000001000000000001000010000000000000000000000000000010000010000000100000000001101000111100000000000000000000000100000000010000100000000000000100000010000001000000010000000011010000001000000000000000010000000000100000000000010000000100000100000001110000000110000000001000000000110001000000000000000000000100000010000000000000000001000000000000000000002300244013002222220033103000000000000000',
-  '000000000000000000000000111000000000001010000100000000000000101000000010000000010000100000111000011110000000000001000000010000001000000001000000010000100400000000000001010000100001010000010000000010000000000000000001110000000001000000000000000001100000000010000100000000001000000011001001011100000001000001000000000001000000000010100010000000000000000000001000000000000000000002020000002440100100025145200000032333',
+  '0000000000000000000000001110000000000010100001000000000000001010000000100000000100001000001110000111100000000000010000000100000010000000010000000100001004000000000000010100001000010100000100000000100000000000000000011100000000010000000000000000011000000000100001000000000011110000101000011000000000010000100000000000010000000000101000100010000000000000000010000000000000000000022000142103043400000014352000032323',
   '10000000000000000000100000000000000001000010000000010000000000000000000000010000000100000100001000000000000000000011010010010000111110000000000000010100010000000100000000001000000000000000001111100000010031000000000000000001000001000001000000001100000001000000100000101000100000100001011000010100000010000000100000010000000000000000001000001000000000000000001240000011240240040441443224045000000000000000',
   '000000000000000001000000000000000000001110021000000000000011100001000000000010000001000000000001000000101000000110000000000000001010000000000100000001111000000000010100000011000000000000011100000000010000000000000000000100000000100000000000110000000000001000000000000000000000000000000000002020000024333300003233003003220230005423301340200000000000',
   '00000000000000000000000001000000100100000000100000000000000000000000000000000100100000000000000000000001000000000000000000000000000010000010000000010000000010000000000000000010000010000000000000000000000000000000000001001000000010000000000001000100000000000000010000101010100000000010000000000000000000001000000100000000000000000000000000001000000100000001000000000000000000000000100000000000000000000000000233002222525002230000000000000000000222302333044303332232200010000000000000222',
@@ -1980,8 +2079,8 @@ const Demo = [
   '000000000000000000001000000000000111000000100000000000100000000000010000100000010100010000000000000010000000011010001110000001142334510100000000000000000000000011000000001000000100000000000100000000000000000100000111011100000000000000100000011000000000000000100000000000000000001000000000100000000000010000000000000000000000000100000000000000000000200000024430300000000020243233214023014000000',
   '0000000000000000000110000111000011100000000000000110101000000000001000000100000010000000001001000000001000000100001000001000000001101000000000100000001000000100000001000000110001000000000000010100000001000000101000000000000000100000010000000000000000001100000000001000010000011100000000001111000000000000000000000010000001000000000000100000000001000000011000000000000000000022000000223320230133300002204444514545103013000000',
   '0000000000000000000101001010000001001000000000111000001000000000110100001110000010000000000001110000000000111000000000000000000001000000000001000000100000001000001000000010000000100000100000010000000011000001000000000000010000000000000000000011100000001000010000100000011000000000000000000000000000000000000000000000020200000244330000000000020333303033003000234043000000000000',
-  '000000000000000000011010100000000000000011000110100001000000100000000000001000000100000000000110100001000000000000000000100000000000000100000000001000000100000011110000001000000000001000111000000000000000000000000011000000000000000100000000010000001000010000000000000000001111000000010000100000000000100010100011100110100011010000010100011201000001000000000000022000000000000002440430000003434003013321130',
-  '000000000000000000000000100000000000001110001010000000000000100000000000001000000000000001010000100000010000000000000111100000001111100101000000000000000100010000000000000011100000001100000000001000000000100000000000000000000000100000000000000000010000000001000000001000000000000000010000000001000000100000000000001000010000000000000000000000022011042221442202441142230000000000000',
+  '000000000000000000011010100000000000000011000000110001000000100000000000001000000100000000000110100001000000000000000000100000000000000100000000001000000100000011110000001000000000001000111000000000000000000000000011000000000000000100000000010000001000010000000000000000001111000000010000100000000000100010100011100110100011010000010100011201000001000000000000022000000000000002440430000003434003013321130',
+  '000000000000000000000000100000000000001110001010000000000000100000000000001000000000000001010000111000010000000000000111100000001111100101000000000000000100010000000000000011100000001100000000001000000000100000000000000000000000100000000000000000010000000001000000001000000000000000010000000001000000100000000000001000010000000000000000000000022011042221442202441142230000000000000',
   '0000000000000000000001011000001000000000100000100001000100000011000011100000000000000001000000000111000000011100000000010000000000000000001000000111000000010000000100000010000001100001010000000000000010000000010000001100000000000000000001100000001110000000000111100001000000111000000110100001000000101000000001110000000000000000001000000000000000000002200233302202441102300304320000000000000000',
   '50000000000000000011110000000000000000011000000001010000000100000010000000011111000111100000000000010110000000000011000000010000000010000000000100122011140101000010100000001000000100000000000000000000000000000011111000100000000000000110000000000010000000010110000401000001100000000000000000001000000000010110010010000010000000000000000100000000000000000000202244013000222222211503300000001000000',
   '00000000000000000001101001101000000000000000001000000001010001101000011111000000111000011010001000000000000000010000000100000110100100000000001000000110001101000000010001000000000000001000000011010000110000010000000001111000110100000000000000010000100000000000000011000000000000000000000000000000000000000000000000200000002443330000222303320420302300300223313032230002224032031420041440400'
@@ -2153,7 +2252,7 @@ const Bench = (() => {
   function draw() {
     const id = area(), th = TH[id], p = W.p, sh = calm ? 0 : shake;
     const cx = Math.round((cam.x + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S, cy = Math.round((cam.y + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S;
-    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), calm ? t * .2 : t, G === Gfx.LEVEL.niedrig); if (G !== Gfx.LEVEL.niedrig) life(id, cx);
+    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); if (!W.room && mode === 'play') Art.prepare('schatz', 1); /* Steine der Kammer nebenbei vorbereiten */ Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), calm ? t * .2 : t, G === Gfx.LEVEL.niedrig); if (G !== Gfx.LEVEL.niedrig) life(id, cx);
     ctx.setTransform(S, 0, 0, S, -cx * S, -cy * S);
     const on = (x, m = 120) => x > cx - m && x < cx + vw + m, x0 = Math.max(0, Math.floor(cx / T)), x1 = Math.min(W.w - 1, Math.floor((cx + vw) / T)), fox = () => {
 
@@ -2270,7 +2369,7 @@ const Bench = (() => {
   function mute() { save.mute = !save.mute; if (master) master.gain.value = save.mute ? 0 : .5; muteIcon(); store(); }
 
   /* ---------- Ablauf ---------- */
-  function load(li, diff) { W = Sim.make(li, diff); layers = Art.layers(LEVELS[li].id, G.bg); chunks.clear(); parts = []; pops = []; shake = flash = 0; hudKey = ''; follow(true); }
+  function load(li, diff) { W = Sim.make(li, diff); vault = null; Art.vault(LEVELS[li].id); layers = Art.layers(LEVELS[li].id, G.bg); chunks.clear(); parts = []; pops = []; shake = flash = 0; hudKey = ''; follow(true); }
   function follow(snap) {
     const p = W.p, lo = W.room ? W.rx * T : 0, mx = W.room ? Math.max(lo, (W.rx + W.rw) * T - vw) : W.main * T - vw, tx = p.x + 14 - vw * .42 + p.face * Math.min(110, vw * .1), my = H * T - vh + pad, ty = Math.min(my, p.y - vh * .52);
     const X = Math.max(lo, Math.min(mx, tx)), Y = Math.max(Math.min(0, my), Math.min(my, ty));

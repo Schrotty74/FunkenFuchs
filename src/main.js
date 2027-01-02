@@ -133,7 +133,7 @@
   function draw() {
     const id = area(), th = TH[id], p = W.p, sh = calm ? 0 : shake;
     const cx = Math.round((cam.x + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S, cy = Math.round((cam.y + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S;
-    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), calm ? t * .2 : t, G === Gfx.LEVEL.niedrig); if (G !== Gfx.LEVEL.niedrig) life(id, cx);
+    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); if (!W.room && mode === 'play') Art.prepare('schatz', 1); /* Steine der Kammer nebenbei vorbereiten */ Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), calm ? t * .2 : t, G === Gfx.LEVEL.niedrig); if (G !== Gfx.LEVEL.niedrig) life(id, cx);
     ctx.setTransform(S, 0, 0, S, -cx * S, -cy * S);
     const on = (x, m = 120) => x > cx - m && x < cx + vw + m, x0 = Math.max(0, Math.floor(cx / T)), x1 = Math.min(W.w - 1, Math.floor((cx + vw) / T)), fox = () => {
 
@@ -250,7 +250,7 @@
   function mute() { save.mute = !save.mute; if (master) master.gain.value = save.mute ? 0 : .5; muteIcon(); store(); }
 
   /* ---------- Ablauf ---------- */
-  function load(li, diff) { W = Sim.make(li, diff); layers = Art.layers(LEVELS[li].id, G.bg); chunks.clear(); parts = []; pops = []; shake = flash = 0; hudKey = ''; follow(true); }
+  function load(li, diff) { W = Sim.make(li, diff); vault = null; Art.vault(LEVELS[li].id); layers = Art.layers(LEVELS[li].id, G.bg); chunks.clear(); parts = []; pops = []; shake = flash = 0; hudKey = ''; follow(true); }
   function follow(snap) {
     const p = W.p, lo = W.room ? W.rx * T : 0, mx = W.room ? Math.max(lo, (W.rx + W.rw) * T - vw) : W.main * T - vw, tx = p.x + 14 - vw * .42 + p.face * Math.min(110, vw * .1), my = H * T - vh + pad, ty = Math.min(my, p.y - vh * .52);
     const X = Math.max(lo, Math.min(mx, tx)), Y = Math.max(Math.min(0, my), Math.min(my, ty));

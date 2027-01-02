@@ -69,6 +69,7 @@ Alle Level sind von Anfang an offen.
 - Manche Plattformen bewegen sich, andere zerbröckeln unter deinen Füßen.
 - Federn schleudern dich höher, als du springen kannst.
 - Die Löcher zu den Schatzkammern sehen in jeder Welt anders aus. Jedes funktioniert einmal pro Versuch und ist danach zugeschüttet.
+- Jede der 20 Schatzkammern hat einen eigenen Aufbau und passt mit Farben, Säulen und Lichtern zu ihrer Welt.
 - Auf Stachelpanzer kannst du nicht springen. Gegen sie helfen Feuer oder ein Stern.
 
 ## Grafikstufen

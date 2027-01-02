@@ -69,6 +69,7 @@ All levels are open from the start.
 - Some platforms move, others crumble under your feet.
 - Springs launch you higher than a jump can.
 - The holes to the treasure chambers look different in every world. Each works once per attempt and is filled in afterwards.
+- Each of the 20 treasure chambers has its own layout, colors, pillars and lights to match its world.
 - Spiked enemies can't be stomped. Use fire or a star.
 
 ## Graphics levels

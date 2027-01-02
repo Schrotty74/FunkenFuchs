@@ -31,7 +31,7 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 
 1. Twenty levels, each with its own theme and moving background, from jungle and coral reef to pirate cove and neon city
 2. Easy, medium and hard, which change hearts, lives, enemies and the time limit
-3. A burrow in every level that leads to a treasure chamber full of diamonds
+3. A burrow in every level that leads to a treasure chamber full of diamonds, with its own layout and look in each level
 4. Fireballs that work on regular enemies and bosses
 5. Twenty bosses, a different one at the end of every level
 6. Swimming in the coral reef, slippery ice on the peaks and low gravity in space
@@ -111,6 +111,7 @@ The full source is in [`src/`](src):
 | `sim.js` | Game rules, physics and all levels |
 | `art.js` | Characters, textures and backgrounds |
 | `welten.js` | Look of worlds 11 to 20, including the bosses Krall and Umbra |
+| `kammern.js` | Look of the treasure chambers, one for each world |
 | `bosse.js` | Look of the other bosses except Magmor and Nox |
 | `gfx.js` | Graphics settings and WebGL effects |
 | `demo.js` | Recorded runs for the benchmark |
@@ -131,6 +132,7 @@ These checks need no extra packages:
 node tests/level.js index.html 0 leicht   # finds a route through level 1 on easy
 node tests/kammern.js index.html 0        # treasure chamber of level 1
 node tests/gegenstaende.js index.html     # items fall where you can reach them
+node tests/erreichbar.js index.html       # every block and spark can be reached
 node tests/feuer.js index.html            # fireballs against all enemies
 node tests/sprachen.js                    # every language has all the texts
 node tests/benchmark.js                   # Fips reaches every goal in the benchmark

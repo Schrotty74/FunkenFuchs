@@ -31,7 +31,7 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 
 1. Zwanzig Level mit eigenem Thema und bewegtem Hintergrund, vom Dschungel über das Korallenriff bis zu Piratenbucht und Neonstadt
 2. Leicht, Mittel und Schwer mit unterschiedlich vielen Herzen, Leben und Gegnern, auf Schwer auch mit Zeitlimit
-3. In jedem Level ein Erdloch, das in eine Schatzkammer voller Diamanten führt
+3. In jedem Level ein Erdloch, das in eine Schatzkammer voller Diamanten führt, jede mit eigenem Aufbau und Aussehen
 4. Feuerbälle gegen normale Gegner und Endgegner
 5. Zwanzig Endgegner, am Ende jedes Levels ein anderer
 6. Schwimmen im Korallenriff, rutschiges Eis auf den Gipfeln und geringe Schwerkraft im All
@@ -111,6 +111,7 @@ Der komplette Quellcode liegt in [`src/`](src):
 | `sim.js` | Spielregeln, Physik und alle Level |
 | `art.js` | Figuren, Texturen und Hintergründe |
 | `welten.js` | Aussehen der Welten 11 bis 20 samt den Endgegnern Krall und Umbra |
+| `kammern.js` | Aussehen der Schatzkammern, eine je Welt |
 | `bosse.js` | Aussehen der übrigen Endgegner außer Magmor und Nox |
 | `gfx.js` | Grafikstufen und WebGL-Effekte |
 | `demo.js` | Aufgezeichnete Durchläufe für den Benchmark |
@@ -131,6 +132,7 @@ Diese Prüfungen brauchen keine weiteren Pakete:
 node tests/level.js index.html 0 leicht   # sucht einen Weg durch Level 1 auf Leicht
 node tests/kammern.js index.html 0        # Schatzkammer von Level 1
 node tests/gegenstaende.js index.html     # Gegenstände fallen an erreichbare Stellen
+node tests/erreichbar.js index.html       # jeder Block und jeder Funken ist erreichbar
 node tests/feuer.js index.html            # Feuerbälle gegen alle Gegner
 node tests/sprachen.js                    # jede Sprache enthält alle Texte
 node tests/benchmark.js                   # Fips erreicht im Benchmark jedes Ziel
