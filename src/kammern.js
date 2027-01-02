@@ -1,6 +1,6 @@
 /* ===== Schatzkammern: jede Welt hat eigene Farben, Wandbögen, Säulen und Lichter ===== */
 (() => {
-  const { TH, PAINT, LH, LW, lin, el, poly, rr, glow, many, anim, flame, shard, crystal, JEWEL } = Art;
+  const { TH, PAINT, LH, LW, lin, el, poly, rr, glow, many, anim, solo, flame, shard, crystal, JEWEL } = Art;
   const TAU = Math.PI * 2;
   /* Welt: [dunkel, mittel, hell, Leuchtfarbe, Bogen, Säule, Licht] */
   const ROOM = {
@@ -39,13 +39,15 @@
     luke: (c, x) => { for (const y of [190, 370, 550]) c.roundRect(x + 22, y, 156, 130, 16); },
     regal: (c, x) => { for (let y = 120; y < LH; y += 112) c.rect(x + 8, y, 184, 92); },
     karten: (c, x) => { for (let y = 150, k = 0; y < LH; y += 120, k++) c.roundRect(x + (k % 2 ? 6 : 50), y, 100, 100, 14); },
-    zahnrad: (c, x) => { for (const [y, r] of [[250, 84], [500, 84]]) for (let i = 0; i < 48; i++) { const a = i * TAU / 48, q = i % 4 < 2 ? r : r - 16; c[i ? 'lineTo' : 'moveTo'](x + 100 + Math.cos(a) * q, y + Math.sin(a) * q); } }
+    zahnrad: () => {} /* die Zahnräder drehen sich, siehe DECO */
   };
   const BOOK = ['#b8433a', '#3f7f86', '#d09a3a', '#6a4a90', '#4f8a50'];
   const DECO = { /* Einzelheiten in den Öffnungen */
     regal: (c, x, q, R) => { for (let y = 120; y < LH; y += 112) for (let a = 14; a < 176;) { const w = 9 + q() * 11, h = 48 + q() * 34; if (q() > .12) rr(c, x + a, y + 92 - h, w - 1.5, h, 2, mix(BOOK[q() * 5 | 0], R[0], .35)); a += w; } },
     karten: (c, x, q, R) => { for (let y = 150, k = 0; y < LH; y += 120, k++) { c.fillStyle = mix(['#ff6a5a', '#ffd04a', '#5ad08a'][k % 3], R[0], .4); c.font = '64px "Lilita One", sans-serif'; c.textAlign = 'center'; c.fillText('FUX'[k % 3], x + (k % 2 ? 56 : 100), y + 73); } },
-    zahnrad: (c, x, q, R) => { for (const y of [250, 500]) { el(c, x + 100, y, 30, 30, R[0]); for (let i = 0; i < 5; i++) { const a = i * TAU / 5; el(c, x + 100 + Math.cos(a) * 48, y + Math.sin(a) * 48, 11, 11, R[0]); } } },
+    zahnrad: (c, x, q, R) => { for (const [y, d] of [[250, 1], [500, -1]]) solo(c, x + 100, 110, ['spin', .007 * d * (x % 400 ? -1 : 1)], g => { /* Nachbarn drehen gegenläufig */
+      const X = x + 100; g.hub = [X, y]; g.fillStyle = mix(R[1], R[2], .12); g.beginPath(); for (let i = 0; i < 48; i++) { const a = i * TAU / 48, k = i % 4 < 2 ? 84 : 68; g[i ? 'lineTo' : 'moveTo'](X + Math.cos(a) * k, y + Math.sin(a) * k); } g.fill();
+      el(g, X, y, 30, 30, R[0]); for (let i = 0; i < 5; i++) { const a = i * TAU / 5; el(g, X + Math.cos(a) * 48, y + Math.sin(a) * 48, 11, 11, R[0]); } }); },
     luke: (c, x, q, R) => { for (const y of [190, 370, 550]) { c.fillStyle = mix(R[2], R[0], .55); for (let i = 1; i < 4; i++) c.fillRect(x + 22, y + i * 32, 156, 3); c.fillRect(x + 97, y, 6, 130); } }
   };
   const PILLAR = {
