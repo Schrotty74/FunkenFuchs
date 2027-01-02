@@ -29,7 +29,7 @@ Das Spiel läuft auf Handy, Tablet und Computer. Installieren musst du nichts. E
 
 ## Die 10 wichtigsten Funktionen
 
-1. Zwanzig Level mit eigenem Thema, vom Dschungel über das Korallenriff bis zu Piratenbucht und Neonstadt
+1. Zwanzig Level mit eigenem Thema und bewegtem Hintergrund, vom Dschungel über das Korallenriff bis zu Piratenbucht und Neonstadt
 2. Leicht, Mittel und Schwer mit unterschiedlich vielen Herzen, Leben und Gegnern, auf Schwer auch mit Zeitlimit
 3. In jedem Level ein Erdloch, das in eine Schatzkammer voller Diamanten führt
 4. Feuerbälle gegen normale Gegner und Endgegner

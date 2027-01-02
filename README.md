@@ -29,7 +29,7 @@ It works on phones, tablets and computers, with nothing to install. The game sta
 
 ## Top 10 features
 
-1. Twenty levels, each with its own theme, from jungle and coral reef to pirate cove and neon city
+1. Twenty levels, each with its own theme and moving background, from jungle and coral reef to pirate cove and neon city
 2. Easy, medium and hard, which change hearts, lives, enemies and the time limit
 3. A burrow in every level that leads to a treasure chamber full of diamonds
 4. Fireballs that work on regular enemies and bosses
