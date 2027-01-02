@@ -19,6 +19,8 @@ On Easy, a fall costs a life only when you are down to your last heart.
 
 ## The twenty worlds
 
+The background moves in every world: trees and plants sway in the wind, gears turn, ships rock, and a train runs through Toyland. Crates and bonus blocks are arranged differently in each level.
+
 | Level | Name | Theme | Boss |
 |---|---|---|---|
 | 1 | Emerald Jungle | Dense jungle | Dornax |
@@ -74,9 +76,9 @@ All levels are open from the start.
 | Setting | What you get |
 |---|---|
 | Low | Lower resolution and few particles, for older devices and longer battery life |
-| Medium | Sharp image with the standard effects |
+| Medium | Sharp image with the standard effects, plus animals, vehicles and shooting stars in the background |
 | High | Full sharpness, plus glow and color grading on the graphics chip |
-| Ultra | For desktop computers only, phones and tablets may stutter. Light rays, heat haze, underwater waves, animals, shooting stars, a foreground layer and twice the particles |
+| Ultra | For desktop computers only, phones and tablets may stutter. Light rays, heat haze, underwater waves, a foreground layer and twice the particles |
 
 High and Ultra need WebGL 2. Without it, the game falls back to its standard rendering.
 

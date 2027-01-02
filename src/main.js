@@ -128,12 +128,12 @@
   }
 
   /* ---------- Zeichnen ---------- */
-  const CN = 4, chunkAt = i => { let c = chunks.get(i); if (!c) { c = Art.chunk(W, i * CN >= W.main ? 'schatz' : LEVELS[W.li].id, i * CN, CN, Math.max(1, Math.min(G.tex, S))); chunks.set(i, c); const lim = Math.ceil(vw / (CN * T)) + 6; if (chunks.size > lim) chunks.delete(chunks.keys().next().value); } else { chunks.delete(i); chunks.set(i, c); } return c; };
+  const CN = 4, chunkAt = i => { let c = chunks.get(i); if (!c) { c = Art.chunk(W, i * CN >= W.main ? 'schatz' : LEVELS[W.li].id, i * CN, CN, Math.max(1, Math.min(G.tex, S)), true); chunks.set(i, c); const lim = Math.ceil(vw / (CN * T)) + 6; if (chunks.size > lim) chunks.delete(chunks.keys().next().value); } else { chunks.delete(i); chunks.set(i, c); } return c; };
   const dark = Art.cv(2, 2), dx = dark.getContext('2d');
   function draw() {
     const id = area(), th = TH[id], p = W.p, sh = calm ? 0 : shake;
     const cx = Math.round((cam.x + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S, cy = Math.round((cam.y + (sh ? (Math.random() - .5) * sh * .8 : 0)) * S) / S;
-    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), t, G === Gfx.LEVEL.niedrig); if (G.fx) life(id, cx);
+    ctx.setTransform(S, 0, 0, S, 0, 0); if (W.room && !vault) vault = Art.layers('schatz', G.bg); Art.backdrop(ctx, id, W.room ? vault : layers, vw, vh, cx, Math.max(-60, cam.y), calm ? t * .2 : t, G === Gfx.LEVEL.niedrig); if (G !== Gfx.LEVEL.niedrig) life(id, cx);
     ctx.setTransform(S, 0, 0, S, -cx * S, -cy * S);
     const on = (x, m = 120) => x > cx - m && x < cx + vw + m, x0 = Math.max(0, Math.floor(cx / T)), x1 = Math.min(W.w - 1, Math.floor((cx + vw) / T)), fox = () => {
 
@@ -147,6 +147,7 @@
     if (W.ex && on(W.ex.x, 200)) Art.portal(ctx, id, W.ex.x + 24, W.ex.y + T, !W.hasBoss || W.bossDead, t);
     for (const e of W.es) if (e.t === 'L' && e.vy && on(e.x)) { ctx.save(); ctx.translate(e.x + 16, e.y + 16); Art.glow(ctx, 0, 0, 62, th.glow, .9); ctx.rotate(e.vy < 0 ? 0 : Math.PI); ctx.fillStyle = '#ff7a1e'; ctx.beginPath(); ctx.moveTo(-15, 0); ctx.quadraticCurveTo(-10, 24, Math.sin(t * .4) * 4, 40); ctx.quadraticCurveTo(10, 24, 15, 0); ctx.fill(); Art.el(ctx, 0, 0, 16, 16, '#ffb02e'); Art.el(ctx, 0, -3, 9, 9, '#fff3b0'); ctx.restore(); if (t % 3 === 0) spark(e.x + 16, e.y + 16, 1, { c: th.fluid, s: 1, g: 0, z: 5 }); }
     for (let x = x0; x <= x1; x++) if (Sim.at(W, x, H - 1) === 7 && (x === x0 || Sim.at(W, x - 1, H - 1) !== 7)) { let a = x, b = x; while (Sim.at(W, a - 1, H - 1) === 7) a--; while (Sim.at(W, b + 1, H - 1) === 7) b++; Art.fluid(ctx, id, a * T - 8, (b - a + 1) * T + 16, (H - 2) * T, 96 + Math.max(0, cy + vh - H * T) + 20, t); }
+    for (let i = Math.floor(cx / T / CN) - 1; i <= Math.floor((cx + vw) / T / CN) + 1; i++) if (i >= 0 && i * CN < W.w && (chunks.has(i) || i * CN * T < cx + vw && (i + 1) * CN * T > cx)) Art.plants(ctx, chunkAt(i).plants, calm ? t * .2 : t);
     for (let i = Math.floor(cx / T / CN); i <= Math.floor((cx + vw) / T / CN); i++) { if (i * CN >= W.w) { ctx.fillStyle = th.deep; } ctx.drawImage(chunkAt(i), i * CN * T, 0, CN * T, H * T); }
     if (mode === 'play') { const d = p.face, i = Math.floor((d > 0 ? cx + vw : cx) / T / CN) + d; if (i >= 0 && i * CN < W.w && (i * CN >= W.main) === !!W.room) chunkAt(i); } /* nächstes Stück vorbereiten */
     if (cy + vh > H * T) { ctx.fillStyle = th.deep; for (let x = x0; x <= x1; x++) if (Sim.at(W, x, H - 1) !== 7) { const a = x; while (x < x1 && Sim.at(W, x + 1, H - 1) !== 7) x++; ctx.fillRect(a * T, H * T - 1, (x + 1 - a) * T, cy + vh - H * T + 2); } if (cx + vw > W.w * T) ctx.fillRect(W.w * T, H * T - 1, 999, vh); if (cx < 0) ctx.fillRect(cx, H * T - 1, -cx, vh); }
@@ -190,7 +191,7 @@
     for (let i = 0; i < n; i++) { const m = motes[i], k = t * (calm ? .2 : 1), x = (((m.x + vx * m.s * k + Math.sin(k * .01 + m.p) * .015 - cx * .0006 * m.s) % 1) + 1) % 1, y = (((m.y + vy * m.s * k) % 1) + 1) % 1, X = cx + x * vw, Y = cy + y * vh; if (id === 'eis') Art.el(ctx, X, Y, 2.6 * m.s, 2.6 * m.s, 'rgba(255,255,255,.8)'); else if (id === 'riff') { ctx.strokeStyle = 'rgba(230,252,255,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 5 * m.s, 0, 6.3); ctx.stroke(); Art.el(ctx, X - 1.6 * m.s, Y - 1.8 * m.s, 1.2 * m.s, 1.2 * m.s, 'rgba(255,255,255,.8)'); } else if (id === 'zucker') { ctx.save(); ctx.translate(X, Y); ctx.rotate(m.p + k * .02); Art.rr(ctx, -4, -1.5, 8, 3, 1.5, ['#ff5a9a', '#ffc23c', '#5fd0e0', '#9a78f0'][i % 4]); ctx.restore(); } else if (id === 'wolken') { ctx.save(); ctx.translate(X, Y); ctx.rotate(Math.sin(k * .02 + m.p)); Art.el(ctx, 0, 0, 5 * m.s, 2.6 * m.s, i % 2 ? 'rgba(255,170,200,.85)' : 'rgba(255,255,255,.95)'); ctx.restore(); } else if (th.mote) { ctx.save(); ctx.translate(X, Y); th.mote(ctx, m, k, i); ctx.restore(); } else { Art.glow(ctx, X, Y, 9 * m.s, th.glow, .5 + .4 * Math.sin(k * .05 + m.p)); Art.el(ctx, X, Y, 1.6 * m.s, 1.6 * m.s, th.dust); } }
   }
 
-  /* ---------- Nur Ultra: Leben im Hintergrund, Vordergrund, Blasen ---------- */
+  /* ---------- Tiere und Fahrzeuge im Hintergrund (nicht auf Niedrig). Nur Ultra: Vordergrund, Blasen ---------- */
   function life(id, cx) {
     const k = calm ? t * .25 : t, at = (i, sp, f, span = vw + 300) => ((i * 397 + k * sp - cx * f) % span + span) % span - 150, flap = (x, y, s, col, w) => { const q = Math.sin(w) * s * .55; ctx.strokeStyle = col; ctx.lineWidth = s * .2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - s, y - q); ctx.quadraticCurveTo(x - s * .4, y - s * .35, x, y); ctx.quadraticCurveTo(x + s * .4, y - s * .35, x + s, y - q); ctx.stroke(); };
     if (TH[id].life) TH[id].life(ctx, vw, vh, k, at, flap, calm);
@@ -205,7 +206,7 @@
   }
   function front(id, cx, cy, x0, x1, th) { /* vorderste Ebene am unteren Rand, Blasen im Becken, Funken an Lampen */
     const free = W.ex ? Math.max(0, Math.min(1, (W.ex.x - 23 * T - cx - vw * .3) / 400)) : 1; /* in der Arena bleibt der Blick frei */
-    if (!pad && id !== 'schatz' && (W.room || free)) { const l = (W.room ? vault : layers).at(-1); if (l.a === 'b') { const w = 1600 * 1.35, h = 720 * 1.35, o = -((cx * 1.3) % w + w) % w, y = cy + vh - h + 122; ctx.globalAlpha = W.room ? 1 : free; for (let x = o; x < vw; x += w) ctx.drawImage(l.c, cx + x, y, w, h); ctx.globalAlpha = 1; } }
+    if (!pad && id !== 'schatz' && (W.room || free)) { const l = (W.room ? vault : layers).at(-1); if (l.a === 'b') { const w = 1600 * 1.35, h = 720 * 1.35, o = -((cx * 1.3) % w + w) % w, y = cy + vh - h + 122; ctx.globalAlpha = W.room ? 1 : free; ctx.save(); ctx.translate(cx, 0); Art.layer(ctx, l, o, y, 1.35, vw, calm ? t * .2 : t); ctx.restore(); ctx.globalAlpha = 1; } }
     if (t % 7 === 0 && mode === 'play') { const x = x0 + Math.floor(Math.random() * (x1 - x0 + 1)); if (Sim.at(W, x, H - 1) === 7) spark(x * T + 24, (H - 2) * T + 12, 2, { a: -1.57, w: .7, s: id === 'vulkan' ? 4 : 1.6, c: th.fluid, g: id === 'vulkan' ? .12 : -.02, z: 5, k: id === 'riff' || id === 'hoehle' ? 'o' : undefined }); }
     const p = W.p; if (mode === 'play' && p.on && !p.den && Math.abs(p.vx) > 3 && t % 6 === 0) spark(p.x + 14 - p.face * 10, p.y + p.h, 1, { a: -1.57, w: 2, s: 1.1, c: th.top[0], g: .02, z: 4 });
   }
@@ -279,7 +280,7 @@
   /* Vorschaubild zeichnen, vorher die Bodentextur in kurzen Abschnitten berechnen: Am Stück ruckelt das Menü in Safari */
   function thumbStep(i) {
     const id = LEVELS[i].id; if (!Art.prepare(id, 8, 2)) return;
-    const k = Art.cv(384, 240), c = k.getContext('2d'); c.scale(.4, .4); Art.backdrop(c, id, Art.layers(id, .45), 960, 600, 260, 144, 40); const w = Sim.make(i, 'mittel'); c.drawImage(Art.chunk(w, id, 2, 20, .5), 0, 600 - 768 + 70, 960, 768); thumbs[i] = k;
+    const k = Art.cv(384, 240), c = k.getContext('2d'); c.scale(.4, .4); Art.backdrop(c, id, Art.layers(id, .45, true), 960, 600, 260, 144, 40); const w = Sim.make(i, 'mittel'); c.drawImage(Art.chunk(w, id, 2, 20, .5), 0, 600 - 768 + 70, 960, 768); thumbs[i] = k;
   }
   let painting = false;
   function paintThumbs() { const i = thumbs.indexOf(null); if (i < 0) { const L = LEVELS.find(L => !Art.prepare(L.id, 0)); painting = !!L; if (L) { if (mode === 'menu') Art.prepare(L.id, 4); setTimeout(paintThumbs, 30); } return; } painting = true; if (mode === 'menu') { thumbStep(i); if (thumbs[i]) $('levels').children[i]?.querySelector('canvas').getContext('2d').drawImage(thumbs[i], 0, 0); } setTimeout(paintThumbs, mode === 'menu' ? 4 : 600); }

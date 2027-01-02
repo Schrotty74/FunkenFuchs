@@ -19,6 +19,8 @@ Auf Leicht kostet ein Sturz erst dann ein Leben, wenn du nur noch ein Herz hast.
 
 ## Die zwanzig Welten
 
+In allen Welten ist der Hintergrund in Bewegung: Bäume und Pflanzen wiegen sich im Wind, Zahnräder drehen sich, Schiffe schaukeln, und durchs Spielzeugland fährt ein Zug. Kisten und Bonusblöcke sind in jedem Level anders angeordnet.
+
 | Level | Name | Thema | Endgegner |
 |---|---|---|---|
 | 1 | Smaragddschungel | Dschungel | Dornax |
@@ -74,9 +76,9 @@ Alle Level sind von Anfang an offen.
 | Stufe | Was du bekommst |
 |---|---|
 | Niedrig | geringere Auflösung und wenige Teilchen, für ältere Geräte und längere Akkulaufzeit |
-| Mittel | scharfes Bild mit den normalen Effekten |
+| Mittel | scharfes Bild mit den normalen Effekten, dazu Tiere, Fahrzeuge und Sternschnuppen im Hintergrund |
 | Hoch | volle Schärfe, dazu Leuchten und Farbstimmung vom Grafikchip |
-| Ultra | Nur für Desktop-Computer, auf Handys und Tablets kann es ruckeln. Lichtstrahlen, Hitzeflimmern, Wasserwellen, Tiere, Sternschnuppen, Vordergrund und doppelt so viele Teilchen |
+| Ultra | Nur für Desktop-Computer, auf Handys und Tablets kann es ruckeln. Lichtstrahlen, Hitzeflimmern, Wasserwellen, Vordergrund und doppelt so viele Teilchen |
 
 Hoch und Ultra brauchen WebGL 2. Fehlt es, zeichnet das Spiel ohne diese Effekte weiter.
 
